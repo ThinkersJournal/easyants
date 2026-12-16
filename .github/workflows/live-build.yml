@@ -49,6 +49,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      # Checks on the page built from the real registry: axe with every card open, every external link answers,
+      # every Ant listed. Network-dependent, so it lives here and not in ci.yml.
+      - name: Install Chromium for the live checks
+        run: npx playwright install --with-deps chromium
+
+      - name: Live checks (real registry)
+        run: npm run test:live
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
       - name: Upload the built site
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
