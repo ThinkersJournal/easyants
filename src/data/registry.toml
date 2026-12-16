@@ -139,9 +139,7 @@ slug = "antspawn"
 name = "AntSpawn"
 group = "running"
 repo = "ThinkersJournal/antspawn"
-card = "pending"
-sentence = "A sandboxed job runner: one job, one clean environment, then gone."
-status_label = "Name reserved, not released"
+card = "required"
 
 [[ant]]
 slug = "releaseant"

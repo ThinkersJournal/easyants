@@ -3,6 +3,10 @@
 Versions follow the portfolio rule: every pushed change bumps the version; pre-1.0 the second number is the
 breaking-change number.
 
+## 0.1.12 - 2026-12-16 (allocated by pm-assist)
+
+Hub registry: AntSpawn card set to required (a valid not-ready card is on its main); the hub test now expects it among the required Ants.
+
 ## 0.1.11 - 2026-11-26 (allocated by pm-assist; CI only: portfolio workflow pinned to coderipper 467fd259, 0.48.1; no code change; not breaking)
 
 ## 0.1.10 - 2026-11-25 (allocated by pm-assist)
