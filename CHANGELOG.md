@@ -3,6 +3,10 @@
 Versions follow the portfolio rule: every pushed change bumps the version; pre-1.0 the second number is the
 breaking-change number.
 
+## 0.1.16 - 2026-12-16 (allocated by pm-assist)
+
+The SageAnt card joins the hub: `sageant` is in the registry as a required card (foundations group), and the hub test expects it.
+
 ## 0.1.15 - 2026-12-16 (allocated by pm-assist)
 
 Docs: a fresh-eyes trial note for the 2026-12-16 round (capant and configurant fixed; antspawn, secretant and semanticant open). No site change.
