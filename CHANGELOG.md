@@ -3,6 +3,10 @@
 Versions follow the portfolio rule: every pushed change bumps the version; pre-1.0 the second number is the
 breaking-change number.
 
+## 0.1.13 - 2026-12-16 (allocated by pm-assist)
+
+Dependencies: `css-what` pinned to ^8.1.0 through an npm override and `semver` moved to 7.8.6; `npm audit` reports nothing. No site change.
+
 ## 0.1.12 - 2026-12-16 (allocated by pm-assist)
 
 Hub registry: AntSpawn card set to required (a valid not-ready card is on its main); the hub test now expects it among the required Ants.
