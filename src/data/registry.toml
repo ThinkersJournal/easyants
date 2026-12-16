@@ -154,3 +154,10 @@ name = "SemanticAnt"
 group = "foundations"
 repo = "ThinkersJournal/semanticant"
 card = "required"
+
+[[ant]]
+slug = "sageant"
+name = "SageAnt"
+group = "foundations"
+repo = "ThinkersJournal/sageant"
+card = "required"
