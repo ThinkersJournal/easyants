@@ -26,3 +26,24 @@ items are changed here; they are for him or the PM to take or leave.
 6. Collapsed `<details>` have no stated affordance beyond "Open a card to see a short example".
 
 Not found: factual contradictions in the page beyond the two status labels above.
+
+## Status at 2026-12-16 (re-read of each source repo's default branch)
+
+Read with `gh api repos/ThinkersJournal/<repo>/contents/...?ref=<head>` at the heads below; each head is `main` of that
+repo at read time. The card's own `example_path`/`example_lines` were read at the same head. Only the Ant-owned items
+are covered; the page-copy items above are unchanged.
+
+| Ant | Item | Status | Basis (head) |
+|---|---|---|---|
+| CapAnt | `status_label` jargon | fixed | card has no `status_label`, `status = "ready"` (f8d74b8; capant#42 merged 2026-12-16 as e72d713) |
+| ConfigurAnt | example ends without closing brace | fixed | `example_lines = [2, 11]` covers `use` through the closing `}` of `main` (eea8202; configurant#146 merged as 41a72c8) |
+| AntSpawn | `status_label` jargon | open | label unchanged: "Early release, not ready: crates.io holds only a 0.0.0 placeholder"; card last touched 0f9b60c, 2026-11-21 (bf1ac8d) |
+| SecretAnt | example has no `use`/`fn main` | open | `example_lines = [7, 13]`; `use` is on line 2, `fn main` on line 6 (87a3377) |
+| SecretAnt | install pins `@0.2.1` | open | `install_snippet = "cargo add secretant@0.2.1"` (87a3377) |
+| SemanticAnt | example needs repo root | open | no `example_lines`; line 1 of the example is "Run from the repository root: cargo run -p semanticant-examples ...", and it opens `packs/en/number-words` by relative path (635c645) |
+| ReleaseAnt | `cargo install` vs `cargo add` | not re-read | not in this request's list |
+
+Not checked: whether the pin in SecretAnt is deliberate (for instance the latest published version), or whether a
+published crate matches each snippet; this table reads the cards and example files only.
+
+— lane: easyants

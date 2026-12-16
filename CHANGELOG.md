@@ -3,6 +3,10 @@
 Versions follow the portfolio rule: every pushed change bumps the version; pre-1.0 the second number is the
 breaking-change number.
 
+## 0.1.15 - 2026-12-16 (allocated by pm-assist)
+
+Docs: a fresh-eyes trial note for the 2026-12-16 round (capant and configurant fixed; antspawn, secretant and semanticant open). No site change.
+
 ## 0.1.14 - 2026-12-16 (allocated by pm-assist)
 
 Tests and docs: card-rule mutation tests, live checks against the real registry (`npm run test:live`, run by the live-build workflow), a deploy draft and a fresh-eyes trial note. No site change.
