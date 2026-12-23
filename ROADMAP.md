@@ -22,3 +22,10 @@
 | EpistemologicAnt (`epistemologicant`) | f70b92a | `epistemologicant` 0.0.8 | tool libraries for epistemology | draft, not-ready (README: early). Its README says all eight crates are published; `epistemologicant-revision` is not on crates.io |
 | EditAnt (`editant`) | 14ae0df | `editant` 0.0.0 (placeholder) | section-addressed editing of Markdown | no card: unreleased |
 | OntologicAnt (`ontologicant`) | 8fd022d | none published | tool libraries for ontology | no card: unreleased |
+
+SurfaceAnt fix (for its lane, read at `f2feb57`; not built or run here). In `ThinkersJournal/surfaceant`:
+
+- Move `crates/surfaceant-client/examples/hello.rs`, unchanged, to `examples/hello.rs` (the root `surfaceant` package, `publish = false`).
+- In the root `Cargo.toml` add `[dev-dependencies]`: `surfaceant-client = { version = "0.3.3", path = "crates/surfaceant-client" }` (the version then in the workspace), `futures-util = { version = "0.3.34", default-features = false, features = ["sink"] }`, `tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "io-util", "sync"] }`, `tokio-tungstenite = "0.30.0"`.
+- Change `-p surfaceant-client --example hello` to `-p surfaceant --example hello` in `.github/workflows/ci.yml`, `crates/surfaceant-client/README.md` and `docs/FIRST-RELEASE.md`. Leave `CHANGELOG.md` and the trial record as history.
+- Then commit `docs/card-drafts/surfaceant.toml` as `easyants-card.toml` with `example_path = "examples/hello.rs"`; `example_lines = [88, 92]` stays.

@@ -15,7 +15,8 @@ source fails the build. Plan: [ROADMAP.md](ROADMAP.md).
 
 ## Adding an Ant
 
-Two changes, in this order. The full rules are in [docs/CARD-FORMAT.md](docs/CARD-FORMAT.md).
+Two changes, in this order. The full rules are in [docs/CARD-FORMAT.md](docs/CARD-FORMAT.md). The second is a pull
+request to this repository, reviewed and merged by its maintainers; leave the version number to them.
 
 **1. In the Ant's repository** (public), merge to the default branch a file named exactly `easyants-card.toml` at the
 root, and the example it names:
@@ -51,8 +52,21 @@ card = "required"                  # the card file is on the default branch
 Ants show in the order listed within their group. If the Ant has no card file yet, use `card = "pending"` and add
 `sentence = "..."` and `status_label = "..."` to the entry; with `card = "required"` those two are refused here.
 
-Then run `npm run build` (reads the real repositories; step 1 must be merged first) and `npm test`. One test in
+Then run `npm run build` (reads the real repositories; step 1 must be merged first) and `npm test`. `npm test` builds
+from the fixtures in `tests/fixtures`, so it does not check your card; `npm run build` does. One test in
 `tests/hub.spec.ts` ("the real registry parses") names every `required` Ant: add the new slug to it, or it fails.
+
+### Preview a card before merging it
+
+Run `npm ci` first; after that, no network is needed. Make a folder `preview` in the repository root holding:
+
+- `registry.toml`: the `[[group]]` tables from `src/data/registry.toml` and your `[[ant]]` entry only;
+- `repos/<owner>/<name>/SHA`: one line, any 40 hexadecimal characters (it stands in for the commit);
+- `repos/<owner>/<name>/files/`: `easyants-card.toml` and the example, at the paths they have in your repository.
+
+`<owner>/<name>` is the entry's `repo`. Then run `EASYANTS_FIXTURES=preview npm run build` (PowerShell:
+`$env:EASYANTS_FIXTURES="preview"; npm run build`, then `Remove-Item Env:EASYANTS_FIXTURES`) and `npm run preview` to
+open the page at the address it prints. Do not commit the folder.
 
 ## Build and test
 
