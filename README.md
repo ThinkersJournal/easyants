@@ -52,6 +52,10 @@ card = "required"                  # the card file is on the default branch
 Ants show in the order listed within their group. If the Ant has no card file yet, use `card = "pending"` and add
 `sentence = "..."` and `status_label = "..."` to the entry; with `card = "required"` those two are refused here.
 
+In the same pull request, add a line naming the Ant under `## Unreleased` in `CHANGELOG.md` (add that heading above the
+newest version if it is not there). If the Ant has a draft in `docs/card-drafts/`, delete the draft and update its row
+in [ROADMAP.md](ROADMAP.md) row 5.
+
 Then run `npm run build` (reads the real repositories; step 1 must be merged first) and `npm test`. `npm test` builds
 from the fixtures in `tests/fixtures`, so it does not check your card; `npm run build` does. One test in
 `tests/hub.spec.ts` ("the real registry parses") names every `required` Ant: add the new slug to that list, in alphabetical order, or it fails.
@@ -69,6 +73,8 @@ Run `npm ci` first; after that, no network is needed. Make a folder `preview` in
 open the page at the address it prints. Do not commit the folder.
 
 ## Build and test
+
+Needs Node 22.23.4 or newer (`.nvmrc`).
 
 ```
 npm ci
