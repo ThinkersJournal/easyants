@@ -3,6 +3,10 @@
 Versions follow the portfolio rule: every pushed change bumps the version; pre-1.0 the second number is the
 breaking-change number.
 
+## 0.1.17 - 2026-12-23 (allocated by pm-assist; dependency security update, not breaking)
+
+Dependencies: astro 7.5.3, @astrojs/sitemap 3.7.8, Playwright 1.66.1, @axe-core/playwright 4.14.1, @astrojs/check 0.9.12 and vite 8.4.5; `css-select` is overridden to ^7.0.0 so that `domutils` is 4.1.2. This clears a critical Vite advisory (GHSA-p4f5-76q4-ffq7) and the `domutils` advisories; `npm audit` reports nothing. TypeScript stays on 6 because `@astrojs/check` does not accept 7. No site change.
+
 ## 0.1.16 - 2026-12-16 (allocated by pm-assist)
 
 The SageAnt card joins the hub: `sageant` is in the registry as a required card (foundations group), and the hub test expects it.
