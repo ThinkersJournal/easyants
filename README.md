@@ -13,6 +13,49 @@ Every card is read from the Ant's own repository on each build (`easyants-card.t
 hub keeps only the list of repositories and their grouping (`src/data/registry.toml`). A missing, invalid or unreachable
 source fails the build. Plan: [ROADMAP.md](ROADMAP.md).
 
+## Adding an Ant
+
+Two changes, in this order. The full rules are in [docs/CARD-FORMAT.md](docs/CARD-FORMAT.md).
+
+**1. In the Ant's repository** (public), merge to the default branch a file named exactly `easyants-card.toml` at the
+root, and the example it names:
+
+```toml
+name = "WidgetAnt"                 # must equal the registry's `name`
+sentence = "One line, at most 160 characters, saying what it does."
+status = "ready"                   # ready: a developer can use it today. Otherwise not-ready.
+install_url = "https://crates.io/crates/widgetant"
+install_snippet = "cargo add widgetant"   # optional, one line
+docs = "https://github.com/ThinkersJournal/widgetant"   # the Ant's own page
+example_path = "examples/hello.rs" # must start with examples/ or tests/ at the repository root
+example_lines = [3, 12]            # optional: first and last line, 1-based, inclusive
+```
+
+The card shows those lines of `example_path` itself, never a retyped copy: at most 10 lines, not empty, no `<script`.
+Without `example_lines` the whole file is shown, so a longer file needs a range. A range is an excerpt: it does not have to compile on its own, so pick lines that read well. A `not-ready` card has `name`,
+`sentence`, `status`, `status_label` (for example `"Early release, not ready"`) and optionally `docs`, and none of the
+`install_*` or `example_*` fields. Unknown fields are refused.
+
+**2. In this repository**, add one entry to `src/data/registry.toml`:
+
+```toml
+[[ant]]
+slug = "widgetant"                 # lowercase, unique
+name = "WidgetAnt"
+group = "web"                      # foundations, web (Web and APIs) or running (Running and shipping)
+repo = "ThinkersJournal/widgetant" # owner/name; omit while there is no public repository
+card = "required"                  # the card file is on the default branch
+# ref = "v0.1.0"                   # optional branch, tag or commit; default: the default branch
+```
+
+Ants show in the order listed within their group. If the Ant has no card file yet, use `card = "pending"` and add
+`sentence = "..."` and `status_label = "..."` to the entry; with `card = "required"` those two are refused here.
+
+Then run `npm run build` (reads the real repositories; step 1 must be merged first) and `npm test`. One test in
+`tests/hub.spec.ts` ("the real registry parses") names every `required` Ant: add the new slug to it, or it fails.
+
+## Build and test
+
 ```
 npm ci
 npm run dev        # local site
