@@ -1,0 +1,5 @@
+name = "AlarmAnt"
+sentence = "An emergency alert that cannot be ignored: it repeats and escalates until a person acknowledges it."
+status = "not-ready"
+status_label = "Early release, not ready"
+docs = "https://github.com/ThinkersJournal/AlarmAnt"

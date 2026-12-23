@@ -1,0 +1,8 @@
+name = "SurfaceAnt"
+sentence = "Reach a program on your machine from outside without opening a port, over one outbound WebSocket to a relay."
+status = "ready"
+install_url = "https://crates.io/crates/surfaceant-client"
+install_snippet = "cargo add surfaceant-client"
+docs = "https://github.com/ThinkersJournal/surfaceant"
+example_path = "crates/surfaceant-client/examples/hello.rs"
+example_lines = [88, 92]

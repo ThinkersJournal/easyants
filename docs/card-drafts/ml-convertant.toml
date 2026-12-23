@@ -1,0 +1,8 @@
+name = "ML-ConvertAnt"
+sentence = "Quantize, pack and merge machine learning model data, with the error of each conversion measured."
+status = "ready"
+install_url = "https://crates.io/crates/ml-convertant"
+install_snippet = "cargo add ml-convertant"
+docs = "https://github.com/ThinkersJournal/ml-convertant"
+example_path = "examples/quantize_gguf.rs"
+example_lines = [11, 20]

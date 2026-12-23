@@ -1,0 +1,5 @@
+name = "AnalysAnt"
+sentence = "Text-analysis libraries and a command line that read claims out of documents and check them against a plan."
+status = "not-ready"
+status_label = "Early release, not ready"
+docs = "https://github.com/ThinkersJournal/analysant"

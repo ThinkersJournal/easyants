@@ -1,0 +1,5 @@
+name = "EpistemologicAnt"
+sentence = "Tool libraries for epistemology: evidence, justification, credence and source records."
+status = "not-ready"
+status_label = "Early release, not ready"
+docs = "https://github.com/ThinkersJournal/epistemologicant"

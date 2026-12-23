@@ -1,0 +1,8 @@
+name = "MCPAnt"
+sentence = "A host layer over rmcp for Model Context Protocol servers in Rust, with each layer an opt-in feature."
+status = "ready"
+install_url = "https://crates.io/crates/mcpant"
+install_snippet = "cargo add mcpant --features backend"
+docs = "https://github.com/ThinkersJournal/mcpant"
+example_path = "examples/hello.rs"
+example_lines = [33, 39]
