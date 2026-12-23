@@ -8,8 +8,10 @@ breaking-change number.
 Docs: ROADMAP row 5 and card drafts for public Ants not yet in the registry; how to add an Ant and preview a card locally.
 
 Tests: build claims that had none are now tested (`astro build` fails on a bad source; page order; `ref`; a card's two links;
-`status_label` on a required entry). The CSP browser test now enforces the policy from `public/_headers`: before, `astro preview`
-sent no policy, so it could not fail. No site change.
+`status_label` on a required entry).
+
+Card format: `example_path` may also be under `crates/<name>/examples/` or `crates/<name>/tests/` (a workspace member). The CSP browser test now enforces the policy from `public/_headers`: before, `astro preview`
+sent no policy, so it could not fail. No change to the page.
 
 ## 0.1.17 - 2026-12-23 (allocated by pm-assist; dependency security update, not breaking)
 

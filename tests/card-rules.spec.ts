@@ -69,3 +69,24 @@ test('pickExample: range end, emptiness, script tag, CRLF and excerpt flag', () 
 // Mutation check (2026-12-16): each check in src/lib/card.ts was disabled in turn; 26 of 27 mutants fail this file
 // plus hub.spec.ts. The survivor, `picked.length === 0` in pickExample, is equivalent: [] is also caught by the
 // `every blank` test beside it, and an empty range is refused earlier by the range-end check.
+
+// Widened 2026-12-23: a workspace member's examples/ and tests/ count, one level under crates/.
+const at = (path: string) => READY.replace('examples/hello.rs', path);
+
+test('example_path: a workspace member\'s examples/ and tests/ are accepted', () => {
+  for (const ok of ['crates/demo-client/examples/hello.rs', 'crates/demo_core/tests/smoke.rs']) {
+    expect(parseCardFile(at(ok), 'w')).toMatchObject({ examplePath: ok });
+  }
+});
+
+test('example_path: anything else under or beside crates/ is refused', () => {
+  for (const bad of ['crates/demo/src/lib.rs', 'crates/demo/src/examples/x.rs', 'crates/a/b/examples/x.rs', 'crates/examples/x.rs.d/y', 'crates/x.rs', 'other/demo/examples/x.rs', 'reference/demo/tests/x.rs', '/crates/demo/examples/x.rs']) {
+    refuses(at(bad), /under examples\/ or tests\//);
+  }
+});
+
+test('example_path: a `..` cannot escape the allowed folders', () => {
+  for (const bad of ['../examples/x.rs', 'crates/../examples/x.rs', 'examples/../src/lib.rs', 'crates/demo/examples/../src/lib.rs', 'crates/demo/tests/../../../x.rs']) {
+    refuses(at(bad), /under examples\/ or tests\//);
+  }
+});

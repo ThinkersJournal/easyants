@@ -28,7 +28,7 @@ status = "ready"                   # ready: a developer can use it today. Otherw
 install_url = "https://crates.io/crates/widgetant"
 install_snippet = "cargo add widgetant"   # optional, one line
 docs = "https://github.com/ThinkersJournal/widgetant"   # the Ant's own page
-example_path = "examples/hello.rs" # must start with examples/ or tests/ at the repository root
+example_path = "examples/hello.rs" # under examples/ or tests/, at the root or in crates/<name>/; your CI must build it
 example_lines = [3, 12]            # optional: first and last line, 1-based, inclusive
 ```
 
