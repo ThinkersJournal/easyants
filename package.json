@@ -16,17 +16,18 @@
     "test:live": "playwright test --config playwright.live.config.ts"
   },
   "dependencies": {
-    "astro": "^7.4.7",
-    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.5.3",
+    "@astrojs/sitemap": "^3.7.8",
     "smol-toml": "^1.9.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@astrojs/check": "^0.9.12",
     "typescript": "^6.0.3",
-    "@playwright/test": "^1.64.0",
-    "@axe-core/playwright": "^4.13.0"
+    "@playwright/test": "^1.66.1",
+    "@axe-core/playwright": "^4.14.1"
   },
   "overrides": {
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "css-select": "^7.0.0"
   }
 }
