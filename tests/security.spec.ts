@@ -48,7 +48,7 @@ async function violations(page: Page, routes: string[], tamper: (html: string) =
   });
   await page.route('**/*', async (route) => {
     const res = await route.fetch();
-    const headers = { ...res.headers(), 'content-security-policy': POLICY };
+    const headers: Record<string, string> = { ...res.headers(), 'content-security-policy': POLICY };
     if (!(headers['content-type'] ?? '').includes('text/html')) return route.fulfill({ response: res, headers });
     return route.fulfill({ response: res, headers, body: tamper(await res.text()) });
   });
