@@ -23,7 +23,7 @@ example_path = "examples/quickstart.rs"     # ready only: see "The example is ne
 example_lines = [3, 12]                     # ready only, optional: first and last line, 1-based, inclusive
 ```
 
-A `not-ready` card (a published crate that is not ready for developer use, EXPECTATIONS 6.24) carries `status_label`
+A `not-ready` card (a published crate that is not ready for developer use) carries `status_label`
 instead, for example `status_label = "Early release, not ready"`, and none of `install_url`, `install_snippet`,
 `example_path`, `example_lines`. It shows in the "coming" row with that label and no example. Unknown fields are refused.
 

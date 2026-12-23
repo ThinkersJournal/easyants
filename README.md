@@ -1,6 +1,6 @@
 # EasyAnts
 
-The front door to the Ants: small Rust building blocks (ConfigurAnt and PersistAnt today, more to come) that make
+The front door to the Ants: small Rust building blocks that make
 common jobs easy. Site: https://easyants.dev (domain registered 2026-10-28; not wired to a host yet).
 
 > Great software shouldn't be hard to build.
@@ -54,7 +54,7 @@ Ants show in the order listed within their group. If the Ant has no card file ye
 
 Then run `npm run build` (reads the real repositories; step 1 must be merged first) and `npm test`. `npm test` builds
 from the fixtures in `tests/fixtures`, so it does not check your card; `npm run build` does. One test in
-`tests/hub.spec.ts` ("the real registry parses") names every `required` Ant: add the new slug to it, or it fails.
+`tests/hub.spec.ts` ("the real registry parses") names every `required` Ant: add the new slug to that list, in alphabetical order, or it fails.
 
 ### Preview a card before merging it
 
@@ -76,5 +76,8 @@ npm run dev        # local site
 npm run build      # reads every Ant's own repository (needs the network)
 npm test           # builds from fixture repositories, then Playwright: CSP and zero-script, axe, source validation
 ```
+
+`npm test` uses a server that is already listening on port 4321, such as your own `npm run preview` or another
+project's, and then tests that page instead. Stop it first, or set `CI=1` so the run refuses to start.
 
 Licence: MIT OR Apache-2.0.
