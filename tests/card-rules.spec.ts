@@ -232,9 +232,10 @@ test('cratesNamed and friends: repeated spaces, `--version=`, a padded group tit
 // ---- Stryker run 7 (2026-12-24, tree da437c9): the six survivors that were not message wording ----------------------
 // card.ts:76 (`snippet !== undefined &&` -> `true`) is EQUIVALENT: `/\n/.test(undefined)` coerces to "undefined", which has
 // no newline, so the guard changes nothing. card.ts:108 (`picked.length === 0 ||` -> `false`) is EQUIVALENT: an empty
-// array's `.every` is true. load.ts:85 (the ant-rank `-` -> `+`) is EQUIVALENT: the sort is stable and the input is already in
-// registry order, so inside a group the key never reorders anything; only the group key does work (tested below). sources.ts:94 (`/\s+/` -> `/\s/`) is EQUIVALENT: the empty pieces it adds are filtered out.
-// Reasoned, not proven. The other two are tested below.
+// array's `.every` is true.
+// sources.ts:94 (`/\s+/` -> `/\s/`) is EQUIVALENT: the empty pieces it adds are filtered out.
+// Reasoned, not proven (a Stryker rerun on these lines leaves exactly those three). load.ts:85 and sources.ts:19 and :53 are
+// killed by the tests below.
 
 test('loader: the page order is group by group, each in registry order, even when the registry interleaves the groups', async () => {
   const source = { resolve: async () => 'abcdef0123'.repeat(4), file: async () => null, versions: async () => null };
