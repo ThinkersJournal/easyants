@@ -1,5 +1,5 @@
 name = "AnalysAnt"
-sentence = "Text-analysis libraries and a command line that read claims out of documents and check them against a plan."
+sentence = "Reads a git tree and lists unticked plan boxes that name a file or symbol the tree no longer has; deterministic and read-only; no accuracy is claimed."
 status = "not-ready"
 status_label = "Early release, not ready"
 docs = "https://github.com/ThinkersJournal/analysant"
