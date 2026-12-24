@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { parseCardFile, pickExample, MAX_SENTENCE } from '../src/lib/card';
+import { parseCardFile, pickExample, langOf, MAX_SENTENCE } from '../src/lib/card';
+import { parseRegistry } from '../src/lib/registry';
+import { githubSource } from '../src/lib/sources';
 
 // Each rule parseCardFile states, driven directly, one assertion per rule. Every case is paired with
 // a control (the same card minus the fault parses), so a refusal is the fault's doing, not the fixture's.
@@ -89,4 +91,51 @@ test('example_path: a `..` cannot escape the allowed folders', () => {
   for (const bad of ['../examples/x.rs', 'crates/../examples/x.rs', 'examples/../src/lib.rs', 'crates/demo/examples/../src/lib.rs', 'crates/demo/tests/../../../x.rs']) {
     refuses(at(bad), /under examples\/ or tests\//);
   }
+});
+
+// Added 2026-12-24 for Stryker survivors: rules no assertion reached.
+test('https fields must START with https://, and surrounding spaces are trimmed', () => {
+  refuses(READY.replace('https://example.com/demo', 'http://a.example/https://b'), /docs.*https/);
+  expect(parseCardFile(READY.replace('"DemoAnt"', '" DemoAnt "'), 'w').name).toBe('DemoAnt');
+});
+
+test('pickExample: a blank line among code is kept, and all trailing newlines are dropped', () => {
+  expect(pickExample('a\n\nb\n\n\n', undefined, 'w')).toEqual({ code: 'a\n\nb', excerpt: false });
+});
+
+test('langOf: each known extension, and text for anything else', () => {
+  expect(['a.rs', 'a.toml', 'a.sh', 'a.py', 'a.js', 'a.ts', 'a.zz', 'Makefile'].map(langOf)).toEqual(
+    ['rust', 'toml', 'shell', 'python', 'javascript', 'typescript', 'text', 'text']);
+});
+
+const GROUP = '[[group]]\nid = "g"\ntitle = "G"\n';
+const ANT = '[[ant]]\nslug = "demo"\nname = "DemoAnt"\ngroup = "g"\nrepo = "o/demo"\ncard = "required"\n';
+
+test('registry: group, slug, name, repo, ref and pending-text rules, each with the base as control', () => {
+  const bad = (text: string, why: RegExp) => expect(() => parseRegistry(text)).toThrow(why);
+  expect(parseRegistry(GROUP + ANT).ants).toHaveLength(1);
+  bad(GROUP, /at least one \[\[ant\]\]/);
+  for (const id of ['"g x"', '"g-"', '"-g"', '1']) bad(GROUP.replace('"g"', id) + ANT, /group #1: `id`/);
+  for (const t of ['" "', '1']) bad(GROUP.replace('"G"', t) + ANT, /`title`/);
+  bad(GROUP + GROUP + ANT, /duplicate group id g/);
+  for (const sl of ['"demo "', '"-demo"', '1']) bad(GROUP + ANT.replace('"demo"', sl), /ant #1: `slug`/);
+  for (const n of ['" "', '1']) bad(GROUP + ANT.replace('"DemoAnt"', n), /`name`/);
+  bad(GROUP + ANT.replace('group = "g"', 'group = 1'), /`group`/);
+  for (const r of ['"o/demo/x"', '"x y/o/demo"', '"o/demo x"', '1']) bad(GROUP + ANT.replace('"o/demo"', r), /owner\/name/);
+  bad(GROUP + ANT + 'ref = 1\n', /`ref` must be/);
+  const pending = GROUP + ANT.replace('required', 'pending');
+  expect(parseRegistry(pending + 'ref = "v1"\nsentence = "s"\nstatus_label = "l"\n').ants[0].ref).toBe('v1');
+  bad(pending + 'sentence = " "\nstatus_label = "l"\n', /needs `sentence`/);
+  bad(pending + 'sentence = "s"\nstatus_label = 1\n', /needs `status_label`/);
+});
+
+test('githubSource: only an exact 40-hex answer is a commit SHA; HTTP 500 is retried once', async () => {
+  const sha = 'a'.repeat(40);
+  const answering = (statuses: number[], body: string) => {
+    let n = 0;
+    return githubSource({ fetchImpl: async () => { const status = statuses[Math.min(n++, statuses.length - 1)]; return { status, ok: status < 300, text: async () => body }; } });
+  };
+  expect(await answering([200], sha).resolve('o/r', 'HEAD')).toBe(sha); // control
+  for (const body of ['x' + sha, sha + 'x', sha + 'a']) await expect(answering([200], body).resolve('o/r', 'HEAD')).rejects.toThrow(/not a commit SHA/);
+  expect(await answering([500, 200], 'ok').file('o/r', sha, 'x')).toBe('ok');
 });
