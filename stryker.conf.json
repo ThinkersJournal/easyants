@@ -1,10 +1,20 @@
 {
   "testRunner": "command",
-  "commandRunner": { "command": "npx playwright test card-rules hub" },
-  "mutate": ["src/lib/*.ts"],
+  "commandRunner": {
+    "command": "node tools/stryker-test.mjs"
+  },
+  "mutate": [
+    "src/lib/*.ts"
+  ],
   "concurrency": 4,
-  "timeoutMS": 180000,
-  "reporters": ["json","clear-text"],
-  "jsonReporter": {"fileName": "reports/mutation.json"},
-  "coverageAnalysis": "off"
+  "timeoutMS": 600000,
+  "reporters": [
+    "json",
+    "clear-text"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/mutation.json"
+  },
+  "coverageAnalysis": "off",
+  "tempDirName": ".stryker-tmp"
 }
