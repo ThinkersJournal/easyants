@@ -13,6 +13,10 @@ fail, because `astro preview` sends no policy.
 
 Card format: `example_path` may also be under `crates/<name>/examples/` or `crates/<name>/tests/` (a workspace member). No change to the page.
 
+## 0.1.18 - 2026-12-24 (allocated by pm-assist; docs and tests, not breaking)
+
+- ROADMAP rows and draft cards for the ants, a card-format doc, and tests for card rules.
+
 ## 0.1.17 - 2026-12-23 (allocated by pm-assist; dependency security update, not breaking)
 
 Dependencies: astro 7.5.3, @astrojs/sitemap 3.7.8, Playwright 1.66.1, @axe-core/playwright 4.14.1, @astrojs/check 0.9.12 and vite 8.4.5; `css-select` is overridden to ^7.0.0 so that `domutils` is 4.1.2. This clears a critical Vite advisory (GHSA-p4f5-76q4-ffq7) and the `domutils` advisories; `npm audit` reports nothing. TypeScript stays on 6 because `@astrojs/check` does not accept 7. No site change.
