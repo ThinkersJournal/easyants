@@ -15,10 +15,14 @@ import { parse } from 'smol-toml';
 const SLOT = process.env.BUILD_SLOT ?? 'C:/Projects/tools/build-slot.py';
 const cargo = (cwd, args) => spawnSync('python', [SLOT, '--', 'cargo', ...args], { cwd, encoding: 'utf8' });
 
-export function crateAndArgs(snippet) {
-  const words = snippet.trim().split(/\s+/);
-  if (words[0] !== 'cargo' || words[1] !== 'add') throw new Error(`install_snippet is not a \`cargo add\`: ${snippet}`);
-  return words.slice(2);
+// `install_snippet` may chain `cargo add` commands with `&&` (for example a `cargo add --dev ...` for what the whole
+// example file also uses); each is run in order. Returns one argument list per command, the leading `cargo` dropped.
+export function addCommands(snippet) {
+  return snippet.split('&&').map((c) => {
+    const words = c.trim().split(/\s+/);
+    if (words[0] !== 'cargo' || words[1] !== 'add') throw new Error(`install_snippet is not a chain of \`cargo add\`: ${snippet}`);
+    return words.slice(1);
+  });
 }
 
 function check(label, source, snippet) {
@@ -27,8 +31,10 @@ function check(label, source, snippet) {
     const init = spawnSync('cargo', ['init', '--bin', '--name', 'excerpt', '--quiet', dir], { encoding: 'utf8' });
     if (init.status !== 0) return { label, ok: false, why: `cargo init: ${init.stderr}` };
     writeFileSync(join(dir, 'src', 'main.rs'), source);
-    const add = cargo(dir, ['add', ...crateAndArgs(snippet)]);
-    if (add.status !== 0) return { label, ok: false, why: `cargo add (published crate): ${add.stderr || add.stdout}` };
+    for (const args of addCommands(snippet)) {
+      const add = cargo(dir, args);
+      if (add.status !== 0) return { label, ok: false, why: `cargo ${args.join(' ')} (published crate): ${add.stderr || add.stdout}` };
+    }
     const build = cargo(dir, ['check', '--quiet']);
     return { label, ok: build.status === 0, why: build.status === 0 ? '' : build.stderr };
   } finally { rmSync(dir, { recursive: true, force: true }); }
