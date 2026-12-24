@@ -228,3 +228,32 @@ test('cratesNamed and friends: repeated spaces, `--version=`, a padded group tit
   await githubSource({ fetchImpl: async (_u, i) => { headers = i?.headers; return { status: 404, ok: false, text: async () => '' }; } }).versions('demo');
   expect(headers).toEqual({ 'User-Agent': 'easyants-hub' });
 });
+
+// ---- Stryker run 7 (2026-12-24, tree da437c9): the six survivors that were not message wording ----------------------
+// card.ts:76 (`snippet !== undefined &&` -> `true`) is EQUIVALENT: `/\n/.test(undefined)` coerces to "undefined", which has
+// no newline, so the guard changes nothing. card.ts:108 (`picked.length === 0 ||` -> `false`) is EQUIVALENT: an empty
+// array's `.every` is true. load.ts:85 (the ant-rank `-` -> `+`) is EQUIVALENT: the sort is stable and the input is already in
+// registry order, so inside a group the key never reorders anything; only the group key does work (tested below). sources.ts:94 (`/\s+/` -> `/\s/`) is EQUIVALENT: the empty pieces it adds are filtered out.
+// Reasoned, not proven. The other two are tested below.
+
+test('loader: the page order is group by group, each in registry order, even when the registry interleaves the groups', async () => {
+  const source = { resolve: async () => 'abcdef0123'.repeat(4), file: async () => null, versions: async () => null };
+  const ant = (slug: string, group: string) => `[[ant]]\nslug = "${slug}"\nname = "${slug}Ant"\ngroup = "${group}"\nrepo = "o/${slug}"\ncard = "pending"\nsentence = "s"\nstatus_label = "l"\n`;
+  const groups = '[[group]]\nid = "g1"\ntitle = "One"\n[[group]]\nid = "g2"\ntitle = "Two"\n';
+  // Interleaved on purpose: only the group key moves anything, the order inside a group is the registry's.
+  const reg = parseRegistry(groups + ant('c', 'g1') + ant('b', 'g2') + ant('a', 'g1') + ant('e', 'g2') + ant('d', 'g1'));
+  expect((await loadCards(reg, source)).cards.map((c) => c.slug)).toEqual(['c', 'a', 'd', 'b', 'e']);
+});
+
+test('githubSource: with no fetchImpl it uses the global fetch, and a failed file read names a 7-character commit', async () => {
+  const real = globalThis.fetch;
+  const sha = 'abcdef0123'.repeat(4);
+  let asked = '';
+  globalThis.fetch = (async (u: string) => { asked = String(u); return { status: 403, ok: false, text: async () => '' }; }) as unknown as typeof fetch;
+  try {
+    await expect(githubSource().file('o/r', sha, 'x')).rejects.toThrow('o/r/x @ abcdef0 could not be read (HTTP 403)');
+    expect(asked).toBe(`https://raw.githubusercontent.com/o/r/${sha}/x`);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
