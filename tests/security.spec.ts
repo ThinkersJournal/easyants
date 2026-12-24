@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -37,11 +37,33 @@ for (const p of pages) {
   });
 }
 
-test('no CSP-violating console messages while browsing every page', async ({ page }) => {
+// `astro preview` does not send public/_headers, so the policy has to be put on the responses here;
+// without it the browser enforces nothing and the check below could never fail.
+const POLICY = (readFileSync('public/_headers', 'utf8').match(/Content-Security-Policy:\s*(.+)/)?.[1] ?? '').trim();
+
+async function violations(page: Page, routes: string[], tamper: (html: string) => string = (h) => h): Promise<string[]> {
   const problems: string[] = [];
   page.on('console', (m) => {
     if (/content security policy|refused to/i.test(m.text())) problems.push(m.text());
   });
-  for (const r of ['/', '/no-such-page']) await page.goto(r);
-  expect(problems).toEqual([]);
+  await page.route('**/*', async (route) => {
+    const res = await route.fetch();
+    const headers: Record<string, string> = { ...res.headers(), 'content-security-policy': POLICY };
+    if (!(headers['content-type'] ?? '').includes('text/html')) return route.fulfill({ response: res, headers });
+    return route.fulfill({ response: res, headers, body: tamper(await res.text()) });
+  });
+  for (const r of routes) await page.goto(r);
+  return problems;
+}
+
+test('no CSP violation on any page with the policy from public/_headers enforced', async ({ page }) => {
+  expect(POLICY).toContain("script-src 'self'");
+  expect(await violations(page, ['/', '/no-such-page'])).toEqual([]);
+});
+
+test('control: under that policy an inline script and an inline style are both reported', async ({ page }) => {
+  const bad = (h: string) => h.replace('</body>', '<script>window.x=1</script><p style="color:red">x</p></body>');
+  const found = await violations(page, ['/'], bad);
+  expect(found.join('\n')).toMatch(/script/i);
+  expect(found.join('\n')).toMatch(/style/i);
 });

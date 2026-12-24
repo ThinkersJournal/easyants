@@ -1,0 +1,8 @@
+name = "SortAnt"
+sentence = "Rank fusion: combine several ranked or scored lists into one, with RRF, Borda, CombSUM and more."
+status = "ready"
+install_url = "https://crates.io/crates/sortant"
+install_snippet = "cargo add sortant"
+docs = "https://github.com/ThinkersJournal/sortant"
+example_path = "examples/fuse_two_lists.rs"
+example_lines = [4, 13]

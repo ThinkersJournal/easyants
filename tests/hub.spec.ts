@@ -259,3 +259,33 @@ test('githubSource: 404 on a file is null; every other failure throws, and a bli
   const junk = githubSource({ fetchImpl: fakeFetch(() => ({ status: 200, body: '<html>captive portal</html>' })).fetchImpl });
   await expect(junk.resolve('o/r', 'HEAD')).rejects.toThrow(/not a commit SHA/);
 });
+
+// ---- claims the docs make about the build (audit 2026-12-23) -------------------------------------------
+test('Ants show in registry order: by group, then in the order listed, whatever order they load in', async () => {
+  const entry = (slug: string, group: string) => `[[ant]]\nslug = "${slug}"\nname = "${slug}"\ngroup = "${group}"\ncard = "pending"\nsentence = "s"\nstatus_label = "l"\n`;
+  const reg = `[[group]]\nid = "one"\ntitle = "One"\n[[group]]\nid = "two"\ntitle = "Two"\n${entry('b', 'two')}${entry('z', 'one')}${entry('a', 'two')}${entry('c', 'one')}`;
+  const { cards } = await load({}, reg);
+  expect(cards.map((c) => c.slug)).toEqual(['z', 'c', 'b', 'a']);
+});
+
+test('`ref` is what gets resolved (default: HEAD), and the files are read at the SHA it resolved to', async () => {
+  const run = async (registry: string) => {
+    const asked: string[] = [];
+    const inner = mem({ 'o/demo': goodRepo() });
+    await loadCards(parseRegistry(registry), {
+      resolve: (repo, ref) => (asked.push(`resolve ${ref}`), inner.resolve(repo, ref)),
+      file: (repo, sha, path) => (asked.push(`file ${sha}`), inner.file(repo, sha, path)),
+    });
+    return asked;
+  };
+  expect(await run(REGISTRY)).toEqual(['resolve HEAD', `file ${SHA}`, `file ${SHA}`]);
+  expect((await run(REGISTRY + 'ref = "v1.2.0"\n'))[0]).toBe('resolve v1.2.0');
+});
+
+test('the registry refuses a malformed `ref`, a `ref` with no repo, and `status_label` on a required entry', () => {
+  expect(() => parseRegistry(REGISTRY + 'ref = "has space"\n')).toThrow(/`ref` must be/);
+  const pendingNoRepo = REGISTRY.replace('repo = "o/demo"\n', '').replace('required', 'pending') + 'sentence = "s"\nstatus_label = "l"\n';
+  expect(parseRegistry(pendingNoRepo).ants).toHaveLength(1); // control
+  expect(() => parseRegistry(pendingNoRepo + 'ref = "v1"\n')).toThrow(/`ref` needs a `repo`/);
+  expect(() => parseRegistry(REGISTRY + 'status_label = "x"\n')).toThrow(/`status_label` belongs/);
+});

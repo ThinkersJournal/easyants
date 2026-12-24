@@ -19,18 +19,22 @@ status = "ready"                            # ready | not-ready
 install_url = "https://crates.io/crates/configurant"   # ready only, https
 install_snippet = "cargo add configurant"   # ready only, optional, one line
 docs = "https://github.com/ThinkersJournal/configurant" # ready: required; not-ready: optional; https
-example_path = "examples/quickstart.rs"     # ready only: a file under examples/ or tests/
+example_path = "examples/quickstart.rs"     # ready only: see "The example is never retyped" for where it may be
 example_lines = [3, 12]                     # ready only, optional: first and last line, 1-based, inclusive
 ```
 
-A `not-ready` card (a published crate that is not ready for developer use, EXPECTATIONS 6.24) carries `status_label`
+A `not-ready` card (a published crate that is not ready for developer use) carries `status_label`
 instead, for example `status_label = "Early release, not ready"`, and none of `install_url`, `install_snippet`,
 `example_path`, `example_lines`. It shows in the "coming" row with that label and no example. Unknown fields are refused.
 
 ### The example is never retyped
 
 The text on the card is lines of `example_path` at the commit that was read. The path must be under `examples/` or
-`tests/`, the places `cargo test` compiles or runs, so the example is something the Ant's own CI keeps working. Without
+`tests/` at the repository root, or under `crates/<name>/examples/` or `crates/<name>/tests/` of a workspace member: the
+places `cargo test` (with `--workspace` for members) compiles or runs, so the example is something the Ant's own CI keeps
+working. The hub cannot see that CI: whoever adds the card checks that its workflow builds that path (and that the
+example has no `required-features` the workflow leaves off). A root `examples/` folder in a workspace with no root
+package is not compiled by anything. Without
 `example_lines` the whole file is shown; either way it may be **at most 10 lines** (a longer file needs an
 `example_lines` range), must not contain `<script`, and must not be empty. The page prints the source under the example:
 `From owner/repo/examples/quickstart.rs @ 1a2b3c4`, or `Excerpt from ...` when only a range is shown.

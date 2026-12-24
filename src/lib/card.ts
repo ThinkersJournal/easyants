@@ -7,9 +7,11 @@ import { parse } from 'smol-toml';
 export const CARD_FILE = 'easyants-card.toml';
 export const MAX_EXAMPLE_LINES = 10;
 export const MAX_SENTENCE = 160;
-// An example comes from a file the Ant's own CI compiles or runs: `cargo test` builds everything
-// under examples/ and tests/. A path elsewhere is refused, so the text cannot be retyped prose.
-export const EXAMPLE_PATH = /^(examples|tests)\/[A-Za-z0-9._\/-]+$/;
+// An example comes from a file the Ant's own CI compiles or runs: `cargo test` builds everything under
+// examples/ and tests/, and `cargo test --workspace` does the same for each member in crates/<name>/.
+// A path elsewhere is refused, so the text cannot be retyped prose. The hub cannot see the Ant's CI:
+// whoever adds the card checks that it compiles that path (docs/CARD-FORMAT.md).
+export const EXAMPLE_PATH = /^(crates\/[A-Za-z0-9_-]+\/)?(examples|tests)\/[A-Za-z0-9._\/-]+$/;
 
 export type CardFile =
   | {
@@ -60,7 +62,7 @@ export function parseCardFile(text: string, where: string): CardFile {
     for (const k of ['status_label']) if (t[k] !== undefined) fail(where, `a ready card must not have \`${k}\``);
     const examplePath = str(t, 'example_path', where);
     if (!EXAMPLE_PATH.test(examplePath) || examplePath.includes('..')) {
-      fail(where, `\`example_path\` must be a file under examples/ or tests/ (what the Ant's CI runs), got ${JSON.stringify(examplePath)}`);
+      fail(where, `\`example_path\` must be a file under examples/ or tests/, or crates/<name>/examples/ or crates/<name>/tests/ (what the Ant's CI compiles), got ${JSON.stringify(examplePath)}`);
     }
     let exampleLines: [number, number] | undefined;
     if (t.example_lines !== undefined) {

@@ -3,6 +3,20 @@
 Versions follow the portfolio rule: every pushed change bumps the version; pre-1.0 the second number is the
 breaking-change number.
 
+## Unreleased
+
+Docs: ROADMAP row 5 and card drafts for public Ants not yet in the registry; how to add an Ant and preview a card locally.
+
+Tests: build claims that had none are now tested (`astro build` fails on a bad source; page order; `ref`; a card's two links;
+`status_label` on a required entry). The CSP browser test now enforces the policy from `public/_headers`: the old one could not
+fail, because `astro preview` sends no policy.
+
+Card format: `example_path` may also be under `crates/<name>/examples/` or `crates/<name>/tests/` (a workspace member). No change to the page.
+
+## 0.1.18 - 2026-12-24 (allocated by pm-assist; docs and tests, not breaking)
+
+- ROADMAP rows and draft cards for the ants, a card-format doc, and tests for card rules.
+
 ## 0.1.17 - 2026-12-23 (allocated by pm-assist; dependency security update, not breaking)
 
 Dependencies: astro 7.5.3, @astrojs/sitemap 3.7.8, Playwright 1.66.1, @axe-core/playwright 4.14.1, @astrojs/check 0.9.12 and vite 8.4.5; `css-select` is overridden to ^7.0.0 so that `domutils` is 4.1.2. This clears a critical Vite advisory (GHSA-p4f5-76q4-ffq7) and the `domutils` advisories; `npm audit` reports nothing. TypeScript stays on 6 because `@astrojs/check` does not accept 7. No site change.

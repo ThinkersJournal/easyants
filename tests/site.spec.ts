@@ -91,3 +91,11 @@ test('no page loads anything from another origin', async ({ page }) => {
   for (const route of ['/', '/no-such-page']) await page.goto(route);
   expect(foreign).toEqual([]);
 });
+
+test('a card links to its own install_url and docs, and the two are not swapped', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('details#ready-ant');
+  await card.locator('summary').click();
+  await expect(card.getByRole('link', { name: 'Install ReadyAnt' })).toHaveAttribute('href', 'https://crates.io/crates/ready-ant');
+  await expect(card.getByRole('link', { name: 'ReadyAnt project page' })).toHaveAttribute('href', 'https://example.com/ready-ant');
+});
