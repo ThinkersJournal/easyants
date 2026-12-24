@@ -1,7 +1,7 @@
 // Build the page's cards from the registry and each Ant's own repository. The rule that matters: a source
 // that is missing, invalid or unreachable FAILS the build, listing every such source. There is no fallback
 // to an earlier copy, so a card is never older than the Ant it describes.
-import { CARD_FILE, langOf, parseCardFile, pickExample } from './card';
+import { CARD_FILE, checkPublished, cratesNamed, langOf, parseCardFile, pickExample } from './card';
 import type { Registry, RegistryAnt } from './registry';
 import type { Source } from './sources';
 
@@ -44,6 +44,9 @@ async function loadOne(ant: RegistryAnt, groupTitle: string, source: Source, war
   if (file.name !== ant.name) throw new Error(`${where}: \`name\` is ${JSON.stringify(file.name)} but the registry calls this Ant ${JSON.stringify(ant.name)}`);
   if (file.status === 'not-ready') {
     return { ...head, status: 'coming', sentence: file.sentence, statusLabel: file.statusLabel, docs: file.docs };
+  }
+  for (const ref of cratesNamed(file.installUrl, file.installSnippet, where)) {
+    checkPublished(ref, await source.versions(ref.name), where);
   }
   const exampleWhere = `${ant.repo}/${file.examplePath} @ ${sha.slice(0, 7)}`;
   const exampleText = await source.file(ant.repo, sha, file.examplePath);

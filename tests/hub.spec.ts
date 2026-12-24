@@ -9,7 +9,12 @@ import { githubSource, type Source } from '../src/lib/sources';
 // ---- fixtures: an in-memory Ant repository per name -------------------------------------------------
 const SHA = 'f'.repeat(40);
 type Repo = Record<string, string> | 'down';
+// crates.io as these tests see it: `demo` has two releases, `reserved` only a placeholder.
+const CRATES: Record<string, string[]> = { demo: ['1.0.0', '1.2.3'], reserved: ['0.0.0'] };
 const mem = (repos: Record<string, Repo>): Source => ({
+  async versions(crate) {
+    return CRATES[crate] ?? null;
+  },
   async resolve(repo) {
     const r = repos[repo];
     if (r === undefined || r === 'down') throw new Error(`repository ${repo} is unreachable (HTTP 404)`);
@@ -274,6 +279,7 @@ test('`ref` is what gets resolved (default: HEAD), and the files are read at the
     const inner = mem({ 'o/demo': goodRepo() });
     await loadCards(parseRegistry(registry), {
       resolve: (repo, ref) => (asked.push(`resolve ${ref}`), inner.resolve(repo, ref)),
+      versions: (crate) => inner.versions(crate),
       file: (repo, sha, path) => (asked.push(`file ${sha}`), inner.file(repo, sha, path)),
     });
     return asked;
@@ -288,4 +294,35 @@ test('the registry refuses a malformed `ref`, a `ref` with no repo, and `status_
   expect(parseRegistry(pendingNoRepo).ants).toHaveLength(1); // control
   expect(() => parseRegistry(pendingNoRepo + 'ref = "v1"\n')).toThrow(/`ref` needs a `repo`/);
   expect(() => parseRegistry(REGISTRY + 'status_label = "x"\n')).toThrow(/`status_label` belongs/);
+});
+
+// ---- a card cannot install what is not published ---------------------------------------------------------
+test('the build FAILS on a ready card naming a crate or version that is not on crates.io', async () => {
+  const snippet = (line: string) => withCard(READY_CARD + `install_snippet = ${JSON.stringify(line)}\n`);
+  for (const ok of ['cargo add demo', 'cargo add demo@1.2', 'cargo add demo@=1.0.0 --features demo/x', 'cargo install demo --version 1.2.3', 'rustup update']) {
+    expect((await load(snippet(ok))).cards, ok).toHaveLength(1); // controls
+  }
+  for (const [bad, why] of [
+    ['cargo add demo@9.9.9', /`demo` 9\.9\.9, which is not a published version/],
+    ['cargo add demo@1.20', /not a published version/],
+    ['cargo install demo --version=2.0.0', /not a published version/],
+    ['cargo add demo no-such-crate', /`no-such-crate`, which is not published/],
+    ['cargo add demo && cargo add reserved', /`reserved`, which is not published/],
+    ['cargo add demo --git https://example.com/x', /not use --git/],
+  ] as const) {
+    await expect(load(snippet(bad)), bad).rejects.toThrow(why);
+  }
+  const url = (u: string) => withCard(READY_CARD.replace('https://crates.io/crates/demo', u));
+  await expect(load(url('https://crates.io/crates/no-such-crate'))).rejects.toThrow(/`no-such-crate`, which is not published/);
+  await expect(load(url('https://crates.io/crates/demo/9.9.9'))).rejects.toThrow(/not a published version/);
+});
+
+test('githubSource reads versions from the sparse index and drops yanked ones', async () => {
+  const body = '{"vers":"1.0.0","yanked":false}\n{"vers":"1.1.0","yanked":true}\n';
+  const { calls, fetchImpl } = fakeFetch((url) => (url.endsWith('/de/mo/demo') ? { status: 200, body } : { status: url.endsWith('/3/a/abc') ? 403 : 404 }));
+  const src = githubSource({ fetchImpl });
+  expect(await src.versions('Demo')).toEqual(['1.0.0']);
+  expect(await src.versions('ab')).toBeNull();
+  await expect(src.versions('abc')).rejects.toThrow(/HTTP 403/);
+  expect(calls.map((c) => c.url)).toEqual(['de/mo/demo', '2/ab', '3/a/abc'].map((p) => `https://index.crates.io/${p}`));
 });

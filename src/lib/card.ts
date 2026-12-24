@@ -116,3 +116,47 @@ export function pickExample(text: string, lines: [number, number] | undefined, w
 
 const LANGS: Record<string, string> = { rs: 'rust', toml: 'toml', sh: 'shell', py: 'python', js: 'javascript', ts: 'typescript' };
 export const langOf = (path: string): string => LANGS[path.split('.').pop() ?? ''] ?? 'text';
+
+// The crates a ready card tells a developer to install: the crate behind a crates.io `install_url`, and every
+// crate a `cargo add` / `cargo install` in `install_snippet` names, with the version if it pins one. The loader
+// checks each against the registry, so a card cannot promise something that is not published.
+export type CrateRef = { name: string; version?: string };
+
+const TAKES_VALUE = ['--features', '-F', '--rename', '--package', '-p', '--target', '--registry', '--manifest-path', '--root', '--bin', '--example', '--profile', '--jobs', '-j'];
+
+export function cratesNamed(installUrl: string, snippet: string | undefined, where: string): CrateRef[] {
+  const refs: CrateRef[] = [];
+  const page = /^https:\/\/crates\.io\/crates\/([A-Za-z0-9_-]+)(?:\/([^/?#]+))?/.exec(installUrl);
+  if (page) refs.push({ name: page[1], version: page[2] });
+  for (const command of (snippet ?? '').split(/&&|;/)) {
+    const [cargo, ...rest] = command.trim().split(/\s+/);
+    const args = rest[0]?.startsWith('+') ? rest.slice(1) : rest;
+    if (cargo !== 'cargo' || (args[0] !== 'add' && args[0] !== 'install')) continue;
+    const named: CrateRef[] = [];
+    let version: string | undefined;
+    for (let i = 1; i < args.length; i++) {
+      const [flag, inline] = args[i].split(/=(.*)/);
+      if (flag === '--git' || flag === '--path') fail(where, `\`install_snippet\` must install a published crate, not use ${flag}`);
+      else if (flag === '--version' || flag === '--vers') version = inline ?? args[++i];
+      else if (TAKES_VALUE.includes(flag)) { if (inline === undefined) i++; }
+      else if (!flag.startsWith('-')) {
+        const spec = /^([A-Za-z0-9_-]+)(?:@(.+))?$/.exec(args[i]);
+        if (!spec) fail(where, `\`install_snippet\` names ${JSON.stringify(args[i])}, which is not a crate name`);
+        named.push({ name: (spec as RegExpExecArray)[1], version: (spec as RegExpExecArray)[2] });
+      }
+    }
+    refs.push(...named.map((c) => ({ name: c.name, version: c.version ?? version })));
+  }
+  return refs;
+}
+
+// `published` is the crate's non-yanked versions, or null when the registry has no such crate. A lone 0.0.0 is a
+// name reservation, not a release. A pinned `1.2` matches any published 1.2.x.
+export function checkPublished(ref: CrateRef, published: string[] | null, where: string): void {
+  const real = (published ?? []).filter((v) => v !== '0.0.0');
+  if (real.length === 0) fail(where, `the card installs \`${ref.name}\`, which is not published on crates.io`);
+  const want = ref.version?.replace(/^[\^=~]/, '');
+  if (want !== undefined && !real.some((v) => v === want || v.startsWith(`${want}.`))) {
+    fail(where, `the card installs \`${ref.name}\` ${ref.version}, which is not a published version on crates.io`);
+  }
+}

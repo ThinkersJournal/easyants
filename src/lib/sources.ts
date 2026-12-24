@@ -9,6 +9,8 @@ export interface Source {
   // The text of `path` at that commit, or null when the repository is reachable and the file is not there.
   // Anything else (network error, rate limit, server error) throws.
   file(repo: string, sha: string, path: string): Promise<string | null>;
+  // The non-yanked published versions of a crate, or null when the registry has no such crate. Anything else throws.
+  versions(crate: string): Promise<string[] | null>;
 }
 
 type FetchLike = (url: string, init?: { headers?: Record<string, string>; signal?: AbortSignal }) => Promise<{ status: number; ok: boolean; text(): Promise<string> }>;
@@ -51,10 +53,25 @@ export function githubSource(opts: { token?: string; fetchImpl?: FetchLike; time
       if (status !== 200) throw new Error(`${repo}/${path} @ ${sha.slice(0, 7)} could not be read (HTTP ${status})`);
       return text;
     },
+    // The sparse index, not the web API: it is a CDN with no crawler rate limit.
+    async versions(crate) {
+      const n = crate.toLowerCase();
+      const dir = n.length <= 2 ? `${n.length}` : n.length === 3 ? `3/${n[0]}` : `${n.slice(0, 2)}/${n.slice(2, 4)}`;
+      const { status, text } = await get(`https://index.crates.io/${dir}/${n}`, { 'User-Agent': 'easyants-hub' });
+      if (status === 404) return null;
+      if (status !== 200) throw new Error(`crates.io index for ${crate} could not be read (HTTP ${status})`);
+      return text
+        .split('\n')
+        .filter((l) => l !== '')
+        .map((l) => JSON.parse(l) as { vers: string; yanked: boolean })
+        .filter((v) => !v.yanked)
+        .map((v) => v.vers);
+    },
   };
 }
 
 // Fixture repositories on disk: <root>/<owner>/<name>/SHA holds the commit, files live under <root>/<owner>/<name>/files/.
+// Published crates are <root>/_index/<crate>, one version per line.
 export function dirSource(root: string): Source {
   return {
     async resolve(repo) {
@@ -67,6 +84,14 @@ export function dirSource(root: string): Source {
     async file(repo, _sha, path) {
       try {
         return await readFile(join(root, repo, 'files', path), 'utf8');
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null;
+        throw e;
+      }
+    },
+    async versions(crate) {
+      try {
+        return (await readFile(join(root, '_index', crate), 'utf8')).split(/\s+/).filter((v) => v !== '');
       } catch (e) {
         if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null;
         throw e;

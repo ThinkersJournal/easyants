@@ -45,6 +45,11 @@ instead, for example `status_label = "Early release, not ready"`, and none of `i
 - `example_path` and `example_lines`: prefer the shortest first use, usually the README's quick start. Blank and
   comment lines count toward the 10, so leave a licence header or doc comment out of the range.
 
+**What a ready card installs must be published.** The build reads the crates.io index for the crate behind a crates.io
+`install_url` and for every crate a `cargo add` or `cargo install` in `install_snippet` names. It fails when a crate has no
+release (a lone `0.0.0` placeholder does not count), when a pinned `@version` is not published, or when the snippet uses
+`--git` or `--path`. It does **not** compare the example's code with the published version: that check is still yours.
+
 **The card and example are read from the repository, but `cargo add` installs the published crate.** By default the
 build reads the default branch, which may be ahead of crates.io. Check that the shown lines work with the newest
 published version, and do not show API that is not published yet. If the two differ, ask for a `ref` (a release tag) in

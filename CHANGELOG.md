@@ -16,6 +16,8 @@ Card format: `example_path` may also be under `crates/<name>/examples/` or `crat
 Tests: axe also runs in the dark colour scheme; new tests for registry, card and commit-SHA rules that mutation testing
 found unasserted.
 
+Card rule: a ready card may only install published crates and versions (read from the crates.io index).
+
 Card format: the guide now says what to put in each field, after a cold read.
 
 ## 0.1.18 - 2026-12-24 (allocated by pm-assist; docs and tests, not breaking)

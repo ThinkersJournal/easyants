@@ -39,6 +39,7 @@ test('control: astro build succeeds on the untouched fixtures', () => {
 for (const [what, breakIt, why] of [
   ['an invalid card', (d: string) => writeFileSync(card(d), 'not = [valid'), /not valid TOML/],
   ['a missing required card', (d: string) => rmSync(card(d)), /missing, but the registry says/],
+  ['a card naming an unpublished version', (d: string) => writeFileSync(join(d, 'repos', '_index', 'ready-ant'), '0.0.0\n'), /is not published on crates\.io/],
   ['an unreachable repository', (d: string) => rmSync(join(d, 'repos', 'fixture-org', 'ready-ant'), { recursive: true }), /does not exist under/],
 ] as const) {
   test(`astro build exits non-zero and names the Ant on ${what}`, () => {
