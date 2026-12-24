@@ -1,14 +1,17 @@
 import { test, expect } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // "A missing, invalid or unreachable source fails the build" (README): the loader's refusals are tested in
 // hub.spec.ts; these run the real `astro build` and read its exit code, so a page that swallowed the error
 // would be caught. The output goes to a temporary folder, never to dist/, which the other tests are reading.
+// The folder is under test-results/ (git-ignored), on the same drive as the repo: Astro renames files between
+// the two, and a system temp folder on another drive (the Windows runner) fails with EXDEV.
 function build(breakIt: (dir: string) => void): { status: number | null; output: string } {
-  const dir = mkdtempSync(join(tmpdir(), 'easyants-build-'));
+  const base = join(process.cwd(), 'test-results');
+  mkdirSync(base, { recursive: true });
+  const dir = mkdtempSync(join(base, 'build-'));
   try {
     cpSync(join(process.cwd(), 'tests', 'fixtures'), dir, { recursive: true });
     breakIt(dir);
