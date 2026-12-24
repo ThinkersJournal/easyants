@@ -129,3 +129,15 @@ test('a coming card says what a visitor can do or wait for, not how the hub stor
   await expect(coming.locator('.status').filter({ hasText: 'Not released yet, nothing to install' })).toHaveCount(1);
   await expect(coming.locator('.status').filter({ hasText: 'Repository exists, no card yet' })).toHaveCount(1);
 });
+
+// ---- pm-ants 2026-12-24: the glue between a coming card's status and group, and what the labels are ----------------
+test('a coming card: status and group are separated in the text itself, and the page says the labels are not links', async ({ page }) => {
+  await page.goto('/');
+  const pending = page.getByTestId('coming').locator('li', { hasText: 'PendingAnt' });
+  // textContent is what copy-paste, search and some screen readers see; innerText only reflects the CSS block.
+  expect(await pending.evaluate((el) => el.textContent)).toContain('Repository exists, no card yet Beta group');
+  // control: the name and the sentence were never glued (the sentence is a block element)
+  expect(await pending.evaluate((el) => el.textContent)).toContain('PendingAnt');
+  await expect(page.locator('#coming + p')).toHaveText('Not ready to use yet. The labels say where each one stands; they are not links or filters.');
+  await expect(page.getByTestId('coming').locator('a, button')).toHaveCount(0); // true: nothing in the row is interactive
+});
