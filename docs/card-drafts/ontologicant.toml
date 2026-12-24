@@ -1,0 +1,5 @@
+name = "OntologicAnt"
+sentence = "Tool libraries for ontology: graphs, taxonomy and parts, identity, constraints and alignment, with a reason on every result."
+status = "not-ready"
+status_label = "Early release, not ready"
+docs = "https://github.com/ThinkersJournal/ontologicant"

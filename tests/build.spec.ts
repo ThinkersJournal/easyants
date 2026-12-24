@@ -9,6 +9,7 @@ import { join } from 'node:path';
 // The folder is under test-results/ (git-ignored), on the same drive as the repo: Astro renames files between
 // the two, and a system temp folder on another drive (the Windows runner) fails with EXDEV.
 function build(breakIt: (dir: string) => void): { status: number | null; output: string } {
+  // Same drive as the repo, never os.tmpdir(): Astro renames between the two, which fails with EXDEV across drives.
   const base = join(process.cwd(), 'test-results');
   mkdirSync(base, { recursive: true });
   const dir = mkdtempSync(join(base, 'build-'));
