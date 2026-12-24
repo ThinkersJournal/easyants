@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { parseCardFile, pickExample, langOf, MAX_SENTENCE } from '../src/lib/card';
+import { parseCardFile, pickExample, langOf, cratesNamed, checkPublished, CARD_FILE, MAX_SENTENCE } from '../src/lib/card';
 import { parseRegistry } from '../src/lib/registry';
-import { githubSource } from '../src/lib/sources';
+import { githubSource, dirSource } from '../src/lib/sources';
+import { loadCards } from '../src/lib/load';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 // Each rule parseCardFile states, driven directly, one assertion per rule. Every case is paired with
 // a control (the same card minus the fault parses), so a refusal is the fault's doing, not the fixture's.
@@ -138,4 +141,90 @@ test('githubSource: only an exact 40-hex answer is a commit SHA; HTTP 500 is ret
   expect(await answering([200], sha).resolve('o/r', 'HEAD')).toBe(sha); // control
   for (const body of ['x' + sha, sha + 'x', sha + 'a']) await expect(answering([200], body).resolve('o/r', 'HEAD')).rejects.toThrow(/not a commit SHA/);
   expect(await answering([500, 200], 'ok').file('o/r', sha, 'x')).toBe('ok');
+});
+
+// ---- what a card installs (cratesNamed, checkPublished) --------------------------------------------------
+const URL_ = 'https://example.com/get';
+const named = (snippet: string, url = URL_) => cratesNamed(url, snippet, 'w').map((c) => (c.version ? `${c.name}@${c.version}` : c.name));
+
+test('the card file has the documented name', () => expect(CARD_FILE).toBe('easyants-card.toml'));
+
+test('cratesNamed: a flag that takes a value never has that value read as a crate', () => {
+  for (const f of ['--features', '-F', '--rename', '--package', '-p', '--target', '--registry', '--manifest-path', '--root', '--bin', '--example', '--profile', '--jobs', '-j']) {
+    expect(named(`cargo add ${f} val demo`), f).toEqual(['demo']);
+    expect(named(`cargo add ${f}=val demo`), `${f}=`).toEqual(['demo']);
+  }
+  expect(named('cargo add --dev demo other')).toEqual(['demo', 'other']);
+});
+
+test('cratesNamed: only cargo add and cargo install count, with or without a +toolchain', () => {
+  expect(named('cargo +stable add demo')).toEqual(['demo']);
+  expect(named('cargo install demo; cargo add other')).toEqual(['demo', 'other']);
+  for (const other of ['cargo run demo', 'pip install demo', 'npm add demo', 'echo cargo add demo', '']) expect(named(other), other).toEqual([]);
+  expect(cratesNamed(URL_, undefined, 'w')).toEqual([]);
+});
+
+test('cratesNamed: the install_url counts only when it is a crates.io page', () => {
+  expect(named('', 'https://crates.io/crates/demo')).toEqual(['demo']);
+  expect(named('', 'https://crates.io/crates/demo/1.0.0')).toEqual(['demo@1.0.0']);
+  expect(named('', 'https://example.com/?u=https://crates.io/crates/demo')).toEqual([]);
+});
+
+test('cratesNamed: versions, and the arguments it refuses', () => {
+  expect(named('cargo install demo --vers 1.0.0')).toEqual(['demo@1.0.0']);
+  expect(() => named('cargo add demo --path ../demo')).toThrow(/not use --path/);
+  for (const bad of ['demo/x', '!demo', 'demo!', 'demo@']) expect(() => named(`cargo add ${bad}`), bad).toThrow(/not a crate name/);
+});
+
+test('checkPublished: a leading ^ = or ~ is ignored, and nothing else is', () => {
+  for (const ok of ['^1.2', '=1.2.3', '~1.2']) expect(() => checkPublished({ name: 'd', version: ok }, ['1.2.3'], 'w'), ok).not.toThrow();
+  expect(() => checkPublished({ name: 'd', version: '1.2^' }, ['1.2.3'], 'w')).toThrow(/not a published version/);
+});
+
+test('registry: a `repo` written as a list is refused', () => {
+  expect(() => parseRegistry(GROUP + ANT.replace('"o/demo"', '["o/demo"]'))).toThrow(/owner\/name/);
+});
+
+test('loader: a card carries its group title, and an error names the commit it read', async () => {
+  const source = { resolve: async () => 'abcdef0123'.repeat(4), file: async () => null, versions: async () => null };
+  const reg = parseRegistry(GROUP + ANT.replace('required', 'pending') + 'sentence = "s"\nstatus_label = "l"\n');
+  expect((await loadCards(reg, source)).cards[0].groupTitle).toBe('G');
+  await expect(loadCards(parseRegistry(GROUP + ANT), source)).rejects.toThrow('o/demo/easyants-card.toml @ abcdef0: missing');
+});
+
+test('githubSource: sends the headers GitHub needs, and no Authorization without a token', async () => {
+  const seen: (Record<string, string> | undefined)[] = [];
+  const src = githubSource({ fetchImpl: async (_u, i) => { seen.push(i?.headers); return { status: 200, ok: true, text: async () => 'a'.repeat(40) }; } });
+  await src.resolve('o/r', 'HEAD');
+  await src.file('o/r', 'a'.repeat(40), 'x');
+  expect(seen[0]).toEqual({ Accept: 'application/vnd.github.sha', 'User-Agent': 'easyants-hub' });
+  expect(seen[1]).toEqual({ 'User-Agent': 'easyants-hub' });
+});
+
+test('dirSource: reads the fixture layout; missing is null, any other read error throws', async ({}, testInfo) => {
+  const root = testInfo.outputPath('repos');
+  mkdirSync(join(root, 'o', 'r', 'files', 'adir'), { recursive: true });
+  mkdirSync(join(root, '_index', 'adir'), { recursive: true });
+  writeFileSync(join(root, 'o', 'r', 'SHA'), 'abc\n');
+  writeFileSync(join(root, 'o', 'r', 'files', 'a.txt'), 'hi');
+  writeFileSync(join(root, '_index', 'demo'), '1.0.0\n\n1.1.0\n');
+  const src = dirSource(root);
+  expect(await src.resolve('o/r', 'HEAD')).toBe('abc');
+  await expect(src.resolve('o/none', 'HEAD')).rejects.toThrow(/fixture repository o\/none does not exist/);
+  expect(await src.file('o/r', 'abc', 'a.txt')).toBe('hi');
+  expect(await src.file('o/r', 'abc', 'none')).toBeNull();
+  await expect(src.file('o/r', 'abc', 'adir')).rejects.toThrow(/EISDIR/);
+  expect(await src.versions('demo')).toEqual(['1.0.0', '1.1.0']);
+  expect(await src.versions('none')).toBeNull();
+  await expect(src.versions('adir')).rejects.toThrow(/EISDIR/);
+  rmSync(root, { recursive: true });
+});
+
+test('cratesNamed and friends: repeated spaces, `--version=`, a padded group title, and the index request header', async () => {
+  expect(named('cargo  add   demo')).toEqual(['demo']);
+  expect(named('cargo install demo --version=1.0.0')).toEqual(['demo@1.0.0']);
+  expect(parseRegistry(GROUP.replace('"G"', '" G "') + ANT).groups[0].title).toBe('G');
+  let headers: Record<string, string> | undefined;
+  await githubSource({ fetchImpl: async (_u, i) => { headers = i?.headers; return { status: 404, ok: false, text: async () => '' }; } }).versions('demo');
+  expect(headers).toEqual({ 'User-Agent': 'easyants-hub' });
 });
