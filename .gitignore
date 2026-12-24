@@ -25,5 +25,5 @@ Thumbs.db
 *.log
 
 # Stryker
-.stryker-tmp/
+.stryker-*/
 reports/
