@@ -1,0 +1,20 @@
+{
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "node tools/stryker-test.mjs"
+  },
+  "mutate": [
+    "src/lib/*.ts"
+  ],
+  "concurrency": 4,
+  "timeoutMS": 600000,
+  "reporters": [
+    "json",
+    "clear-text"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/mutation.json"
+  },
+  "coverageAnalysis": "off",
+  "tempDirName": ".stryker-tmp"
+}

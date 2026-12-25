@@ -23,12 +23,13 @@ const coming = cards.flatMap((c) => (c.status === 'coming' ? [c] : []));
 
     <section aria-labelledby="coming">
       <h2 id="coming">Coming</h2>
+      <p class="note">Not ready to use yet. The labels say where each one stands; they are not links or filters.</p>
       <ul class="coming" data-testid="coming">
         {coming.map((c) => (
           <li>
             <span class="card-name">{c.name}</span>
             <p class="card-sentence">{c.sentence}</p>
-            <span class="status">{c.statusLabel}</span>
+            <span class="status">{c.statusLabel}</span>{' '}
             <span class="group">{c.groupTitle}</span>
           </li>
         ))}

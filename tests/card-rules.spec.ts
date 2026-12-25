@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { parseCardFile, pickExample, langOf, cratesNamed, checkPublished, CARD_FILE, MAX_SENTENCE } from '../src/lib/card';
+import { parseCardFile, pickExample, langOf, cratesNamed, checkPublished, CARD_FILE, MAX_SENTENCE, MAX_EXAMPLE_LINES } from '../src/lib/card';
 import { parseRegistry } from '../src/lib/registry';
 import { githubSource, dirSource } from '../src/lib/sources';
 import { loadCards } from '../src/lib/load';
@@ -227,4 +227,48 @@ test('cratesNamed and friends: repeated spaces, `--version=`, a padded group tit
   let headers: Record<string, string> | undefined;
   await githubSource({ fetchImpl: async (_u, i) => { headers = i?.headers; return { status: 404, ok: false, text: async () => '' }; } }).versions('demo');
   expect(headers).toEqual({ 'User-Agent': 'easyants-hub' });
+});
+
+// ---- Stryker run 10 (2026-12-25, tree 7ea0c85, `card-rules` + `hub` specs only): 768 mutants, 749 killed, 1 timeout, 18 survived ----
+// Run 7's claim that load.ts:85 is killed was WRONG and is withdrawn: run 10 left it alive. Cards reach the sort in registry
+// order and the sort is stable, so the ant-rank key (load.ts:84-85) adds nothing; the test below pins the group key only.
+// EQUIVALENT, reasoned not proven: card.ts:76 (`undefined` coerces to "undefined", no newline), card.ts:114 (with no
+// `lines`, picked is all, so `picked.length < all.length` is false anyway), card.ts:118 and :131 (the fallback is never
+// matched), load.ts:81 (a failed source throws before this line), load.ts:84 and :85 (above), registry.ts:57 (a non-string
+// group is not in the id set, so it still fails), sources.ts:24 (`last` is set before it is read), sources.ts:94 (empty
+// pieces are filtered). card.ts:141 `i--` times out (an infinite loop), which counts as detected only because the
+// unmutated suite does not hang.
+// NOT COVERED: ants.ts:12 (the `token` option) and ants.ts:15-16 (two build log lines) run only when the module loads in
+// `astro build`, which imports `registry.toml?raw` and cannot be loaded from a Playwright spec; the build and site specs
+// cover the path with fixtures, but Stryker's command does not run them. The log lines are not a claim.
+// The message tests below pin the user-facing wording Stryker found unpinned (card.ts:110, registry.ts:31 and :55).
+
+test('messages: the example-too-long hint appears only when no lines were chosen, and the TOML and ant-name errors say where', () => {
+  const long = Array.from({ length: MAX_EXAMPLE_LINES + 1 }, (_, i) => `line ${i}`).join('\n');
+  expect(() => pickExample(long, undefined, 'w')).toThrow(`the example is ${MAX_EXAMPLE_LINES + 1} lines, the limit is ${MAX_EXAMPLE_LINES} (set \`example_lines\` to show part of the file)`);
+  expect(() => pickExample(long, [1, MAX_EXAMPLE_LINES + 1], 'w')).toThrow(new RegExp(`the limit is ${MAX_EXAMPLE_LINES}$`));
+  expect(() => parseRegistry('not = [valid')).toThrow(/not valid TOML \(.{2,}\)/);
+  expect(() => parseRegistry(GROUP + ANT.replace('"DemoAnt"', '" "'))).toThrow(/registry: ant demo: `name` must be a non-empty string/);
+});
+
+test('loader: the page order is group by group, each in registry order, even when the registry interleaves the groups', async () => {
+  const source = { resolve: async () => 'abcdef0123'.repeat(4), file: async () => null, versions: async () => null };
+  const ant = (slug: string, group: string) => `[[ant]]\nslug = "${slug}"\nname = "${slug}Ant"\ngroup = "${group}"\nrepo = "o/${slug}"\ncard = "pending"\nsentence = "s"\nstatus_label = "l"\n`;
+  const groups = '[[group]]\nid = "g1"\ntitle = "One"\n[[group]]\nid = "g2"\ntitle = "Two"\n';
+  // Interleaved on purpose: only the group key moves anything, the order inside a group is the registry's.
+  const reg = parseRegistry(groups + ant('c', 'g1') + ant('b', 'g2') + ant('a', 'g1') + ant('e', 'g2') + ant('d', 'g1'));
+  expect((await loadCards(reg, source)).cards.map((c) => c.slug)).toEqual(['c', 'a', 'd', 'b', 'e']);
+});
+
+test('githubSource: with no fetchImpl it uses the global fetch, and a failed file read names a 7-character commit', async () => {
+  const real = globalThis.fetch;
+  const sha = 'abcdef0123'.repeat(4);
+  let asked = '';
+  globalThis.fetch = (async (u: string) => { asked = String(u); return { status: 403, ok: false, text: async () => '' }; }) as unknown as typeof fetch;
+  try {
+    await expect(githubSource().file('o/r', sha, 'x')).rejects.toThrow('o/r/x @ abcdef0 could not be read (HTTP 403)');
+    expect(asked).toBe(`https://raw.githubusercontent.com/o/r/${sha}/x`);
+  } finally {
+    globalThis.fetch = real;
+  }
 });
