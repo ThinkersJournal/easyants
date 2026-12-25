@@ -1,5 +1,8 @@
 name = "OntologicAnt"
 sentence = "Tool libraries for ontology: graphs, taxonomy and parts, identity, constraints and alignment, with a reason on every result."
-status = "not-ready"
-status_label = "Early release, not ready"
+status = "ready"
+install_url = "https://crates.io/crates/ontologicant-kinds"
+install_snippet = "cargo add ontologicant-kinds ontologicant-graph"
 docs = "https://github.com/ThinkersJournal/ontologicant"
+example_path = "crates/ontologicant-kinds/examples/quickstart.rs"
+example_lines = [14, 23]
