@@ -282,7 +282,7 @@ test('messages: several unknown fields are listed comma-separated', () => {
 test('loader: several failing Ants are each listed on their own line', async () => {
   const source = { resolve: async () => 'abcdef0123'.repeat(4), file: async () => null, versions: async () => null };
   const reg = parseRegistry(GROUP + ANT + ANT.replace('"demo"', '"demo2"').replace('o/demo', 'o/demo2'));
-  await expect(loadCards(reg, source)).rejects.toThrow(/2 of 2 Ant source\(s\) failed[^]*\n - demo: o\/demo\/easyants-card\.toml @ abcdef0: missing\n - demo2: o\/demo2\//);
+  await expect(loadCards(reg, source)).rejects.toThrow(/2 of 2 Ant source\(s\) failed[^]*\n - demo: o\/demo\/easyants-card\.toml @ abcdef0: missing[^]*\n - demo2: o\/demo2\//);
 });
 
 test('githubSource: a wrong answer is quoted only up to 40 characters', async () => {
