@@ -27,3 +27,6 @@ Thumbs.db
 # Stryker
 .stryker-*/
 reports/
+
+# Local card previews (README: Preview a card)
+/preview/

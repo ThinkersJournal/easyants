@@ -15,11 +15,11 @@ source fails the build. Plan: [ROADMAP.md](ROADMAP.md).
 
 ## Adding an Ant
 
-Two changes, in this order. The full rules are in [docs/CARD-FORMAT.md](docs/CARD-FORMAT.md). The second is a pull
-request to this repository, reviewed and merged by its maintainers; leave the version number to them.
+Run `npm ci` once first. Two changes, in this order. The full rules are in [docs/CARD-FORMAT.md](docs/CARD-FORMAT.md). The second is a pull
+request to this repository (from a fork or a branch, against `main`), reviewed and merged by its maintainers; leave the version number to them.
 
-**1. In the Ant's repository** (public), merge to the default branch a file named exactly `easyants-card.toml` at the
-root, and the example it names:
+**1. In the Ant's repository** (public), with the crate you name already published on crates.io (a `ready` card is refused otherwise), merge to the default branch a file named exactly `easyants-card.toml` at the
+root, and the example it names (any small program or test your CI already builds and runs, for example one that makes the call you want shown; a workflow step running `cargo test` over it is enough). Merge both before part 2, because the hub reads the default branch:
 
 ```toml
 name = "WidgetAnt"                 # must equal the registry's `name`
@@ -28,7 +28,7 @@ status = "ready"                   # ready: a developer can use it today. Otherw
 install_url = "https://crates.io/crates/widgetant"
 install_snippet = "cargo add widgetant"   # optional, one line
 docs = "https://github.com/ThinkersJournal/widgetant"   # the Ant's own page
-example_path = "examples/hello.rs" # under examples/ or tests/, at the root or in crates/<name>/; your CI must build it
+example_path = "examples/hello.rs" # under examples/ or tests/, at the root or in crates/<name>/; your own CI must build it; see [docs/CARD-FORMAT.md](docs/CARD-FORMAT.md)
 example_lines = [3, 12]            # optional: first and last line, 1-based, inclusive
 ```
 
@@ -43,34 +43,46 @@ Without `example_lines` the whole file is shown, so a longer file needs a range.
 [[ant]]
 slug = "widgetant"                 # lowercase, unique
 name = "WidgetAnt"
-group = "web"                      # foundations, web (Web and APIs) or running (Running and shipping)
+group = "web"                      # the group id: foundations, web or running (titles: Foundations, Web and APIs, Running and shipping)
 repo = "ThinkersJournal/widgetant" # owner/name; omit while there is no public repository
 card = "required"                  # the card file is on the default branch
 # ref = "v0.1.0"                   # optional branch, tag or commit; default: the default branch
 ```
 
-Ants show in the order listed within their group. If the Ant has no card file yet, use `card = "pending"` and add
+Ants show in the order listed within their group, so put yours after the last entry of its group in the file. If the Ant has no card file yet, use `card = "pending"` and add
 `sentence = "..."` and `status_label = "..."` to the entry; with `card = "required"` those two are refused here.
 
-In the same pull request, add a line naming the Ant under `## Unreleased` in `CHANGELOG.md` (add that heading above the
+In the same pull request, add one line naming the Ant (for example `Added WidgetAnt to the hub.`) under `## Unreleased` in `CHANGELOG.md` (add that heading above the
 newest version if it is not there). If the Ant has a draft in `docs/card-drafts/`, delete the draft and update its row
-in [ROADMAP.md](ROADMAP.md) row 5.
+in the table under item 5 of [ROADMAP.md](ROADMAP.md) (only if you can find a draft with your Ant's name; most new Ants have none).
 
-Then run `npm run build` (reads the real repositories; step 1 must be merged first) and `npm test`. `npm test` builds
+Then run `npm run build` (reads the real repositories and the network; it fails until step 1 is merged, so before that use
+"Preview a card before merging it" below instead) and `npm test`. `npm test` builds
 from the fixtures in `tests/fixtures`, so it does not check your card; `npm run build` does. One test in
-`tests/hub.spec.ts` ("the real registry parses") names every `required` Ant: add the new slug to that list, in alphabetical order, or it fails.
+`tests/hub.spec.ts` ("the real registry parses") names every `required` Ant in an array of slugs (`const required = ...` / `expect(required).toEqual([...])`): add the new slug to that array, in alphabetical order, or it fails (only `card = "required"` Ants are listed there; a `pending` one needs no change).
 
 ### Preview a card before merging it
 
-Run `npm ci` first; after that, no network is needed. Make a folder `preview` in the repository root holding:
+Run `npm ci` first; after that, no network is needed. Make a folder `preview` in the repository root, laid out like this (`<owner>/<name>` is your entry's `repo`, for example `ThinkersJournal/widgetant`):
+
+```
+preview/registry.toml
+preview/repos/ThinkersJournal/widgetant/SHA
+preview/repos/ThinkersJournal/widgetant/files/easyants-card.toml
+preview/repos/ThinkersJournal/widgetant/files/examples/hello.rs
+preview/repos/_index/widgetant
+```
+
+holding:
 
 - `registry.toml`: the `[[group]]` tables from `src/data/registry.toml` and your `[[ant]]` entry only;
 - `repos/<owner>/<name>/SHA`: one line, any 40 hexadecimal characters (it stands in for the commit);
-- `repos/<owner>/<name>/files/`: `easyants-card.toml` and the example, at the paths they have in your repository.
+- `repos/<owner>/<name>/files/`: `easyants-card.toml` and the example, at the paths they have in your repository;
+- `repos/_index/<crate>`: for each crate a `ready` card installs, a file named like the crate holding its published versions, one per line (for example `0.1.0`). It stands in for the crates.io index, so the preview needs no network; without it the build says the crate is not published.
 
-`<owner>/<name>` is the entry's `repo`. Then run `EASYANTS_FIXTURES=preview npm run build` (PowerShell:
+The names only have to match between the registry and the folders; no real repository or token is used. Run `EASYANTS_FIXTURES=preview npm run build` (PowerShell:
 `$env:EASYANTS_FIXTURES="preview"; npm run build`, then `Remove-Item Env:EASYANTS_FIXTURES`) and `npm run preview` to
-open the page at the address it prints. Do not commit the folder.
+open the page at the address it prints. (`EASYANTS_FIXTURES` is a folder relative to the repository root. The build writes `dist/`, which git ignores; run a plain `npm run build` afterwards to get the real site back.) Do not commit the folder (`preview/` is in `.gitignore`).
 
 ## Build and test
 
@@ -78,12 +90,13 @@ Needs Node 22.23.4 or newer (`.nvmrc`).
 
 ```
 npm ci
-npm run dev        # local site
+npx playwright install chromium   # once, for npm test
+npm run dev        # local site (reads the real repositories, so it needs the network, unless EASYANTS_FIXTURES is set)
 npm run build      # reads every Ant's own repository (needs the network)
 npm test           # builds from fixture repositories, then Playwright: CSP and zero-script, axe, source validation
 ```
 
 `npm test` uses a server that is already listening on port 4321, such as your own `npm run preview` or another
-project's, and then tests that page instead. Stop it first, or set `CI=1` so the run refuses to start.
+project's, and then tests that page instead. Stop it first (Ctrl+C in its terminal), or, if you would rather be told, set `CI=1`: the run then stops with a "port already used" error instead of silently testing that page.
 
 Licence: MIT OR Apache-2.0.
