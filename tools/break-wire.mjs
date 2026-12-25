@@ -33,6 +33,8 @@ try {
     const red = r.status === 1 && out.includes(NAME) && /\b1 failed\b/.test(out);
     allRed &&= red;
     console.log(`${red ? 'RED (good)' : 'NOT RED (gap)'}  ${label}  exit=${r.status}  @ ${sha} + one edit`);
+    // The assertion line Playwright marks with `>`: which expect failed, so a red is not taken for the right one unseen.
+    console.log(`    failed at: ${(out.split('\n').find((l) => /^\s*>\s*\d+ \|/.test(l)) ?? '(no assertion line: thrown before an expect)').trim()}`);
     if (!red) console.log(out.split('\n').slice(-15).join('\n'));
   }
 } finally {

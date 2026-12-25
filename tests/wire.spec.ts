@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { loadFromEnvironment } from '../src/lib/wire';
+import { dirSource } from '../src/lib/sources';
 
 // src/lib/wire.ts is what ants.ts runs at build: which registry and source to read, and what to log. ants.ts itself cannot be
 // loaded from a test (it imports registry.toml as a Vite `?raw` string), which left these lines unpinned in Stryker run 10.
@@ -19,7 +20,7 @@ test('build wiring: the token reaches GitHub, fixtures replace it, and warnings 
   // with fixtures: the registry and repositories come from the directory, GitHub is never asked
   const out2: string[] = [];
   seen.length = 0;
-  const fx = await loadFromEnvironment({ EASYANTS_FIXTURES: 'tests/fixtures', GITHUB_TOKEN: 'tok' }, 'not even toml [', { ...io, log: (m) => out2.push(m) });
+  const fx = await loadFromEnvironment({ EASYANTS_FIXTURES: 'tests/fixtures', GITHUB_TOKEN: 'tok' }, 'not even toml [', { ...io, log: (m) => out2.push(m), github: ((o: unknown) => { seen.push(o); return dirSource('tests/fixtures/repos'); }) as never });
   expect(seen).toEqual([]);
   expect(out2).toEqual([`[easyants] ${fx.cards.length} Ants from fixtures in tests/fixtures`]);
   expect(fx.cards.length).toBe(5);
