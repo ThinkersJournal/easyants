@@ -14,7 +14,7 @@ const COLLISION = /already used|EADDRINUSE/;
 
 for (let attempt = 1; attempt <= 3; attempt++) {
   const port = await freePort();
-  const r = spawnSync('npx', ['playwright', 'test', 'card-rules', 'hub'], {
+  const r = spawnSync('npx', ['playwright', 'test', 'card-rules', 'hub', 'wire'], {
     encoding: 'utf8', shell: true, env: { ...process.env, CI: '1', EASYANTS_PORT: String(port) },
   });
   log(`attempt ${attempt} port=${port} status=${r.status}`);
