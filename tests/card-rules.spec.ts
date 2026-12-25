@@ -272,3 +272,21 @@ test('githubSource: with no fetchImpl it uses the global fetch, and a failed fil
     globalThis.fetch = real;
   }
 });
+
+// Stryker run 12 survivors that a test can kill (card.ts:55, load.ts:79, sources.ts:47): each is a message
+// detail that only shows with two items, or with an answer longer than a SHA.
+test('messages: several unknown fields are listed comma-separated', () => {
+  refuses(READY + 'foo = 1\nbar = 2\n', /unknown field\(s\): foo, bar/);
+});
+
+test('loader: several failing Ants are each listed on their own line', async () => {
+  const source = { resolve: async () => 'abcdef0123'.repeat(4), file: async () => null, versions: async () => null };
+  const reg = parseRegistry(GROUP + ANT + ANT.replace('"demo"', '"demo2"').replace('o/demo', 'o/demo2'));
+  await expect(loadCards(reg, source)).rejects.toThrow(/2 of 2 Ant source\(s\) failed[^]*\n - demo: o\/demo\/easyants-card\.toml @ abcdef0: missing\n - demo2: o\/demo2\//);
+});
+
+test('githubSource: a wrong answer is quoted only up to 40 characters', async () => {
+  const body = 'a'.repeat(40) + 'TAIL';
+  const src = githubSource({ fetchImpl: async () => ({ status: 200, ok: true, text: async () => body }) });
+  await expect(src.resolve('o/r', 'HEAD')).rejects.toThrow(`GitHub answered ${JSON.stringify('a'.repeat(40))}, not a commit SHA`);
+});
