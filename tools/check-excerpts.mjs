@@ -30,12 +30,14 @@ function check(label, source, snippet) {
   try {
     const init = spawnSync('cargo', ['init', '--bin', '--name', 'excerpt', '--quiet', dir], { encoding: 'utf8' });
     if (init.status !== 0) return { label, ok: false, why: `cargo init: ${init.stderr}` };
-    writeFileSync(join(dir, 'src', 'main.rs'), source);
+    // As an EXAMPLE, so `cargo add --dev` crates are visible to it as they are in the Ant's own repository.
+    mkdirSync(join(dir, 'examples'));
+    writeFileSync(join(dir, 'examples', 'excerpt.rs'), source);
     for (const args of addCommands(snippet)) {
       const add = cargo(dir, args);
       if (add.status !== 0) return { label, ok: false, why: `cargo ${args.join(' ')} (published crate): ${add.stderr || add.stdout}` };
     }
-    const build = cargo(dir, ['check', '--quiet']);
+    const build = cargo(dir, ['check', '--examples', '--quiet']);
     return { label, ok: build.status === 0, why: build.status === 0 ? '' : build.stderr };
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
