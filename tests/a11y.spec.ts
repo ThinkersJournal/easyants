@@ -33,6 +33,22 @@ test('no serious accessibility violations with every card open', async ({ page }
   expect(serious(results.violations).map((v) => v.id)).toEqual([]);
 });
 
+// The scans above run in the light scheme only; the stylesheet has its own dark colours.
+test('no serious accessibility violations in the dark scheme, every card open and on the 404 page', async ({ page }) => {
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.goto('/');
+  const light = await background();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await background()).not.toBe(light); // control: the dark colours really apply
+  for (const route of ROUTES) {
+    await page.goto(route);
+    const cards = page.locator('details.card');
+    for (let i = 0; i < (await cards.count()); i++) await cards.nth(i).locator('summary').click();
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(serious(results.violations).map((v) => v.id), route).toEqual([]);
+  }
+});
+
 test('mobile width has no horizontal overflow, cards open or closed', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   for (const r of ROUTES) {

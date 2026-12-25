@@ -3,7 +3,7 @@
 Versions follow the portfolio rule: every pushed change bumps the version; pre-1.0 the second number is the
 breaking-change number.
 
-## Unreleased
+## 0.1.19 - 2026-12-25 (allocated by pm-assist; docs and tests, not breaking)
 
 Docs: ROADMAP row 5 and card drafts for public Ants not yet in the registry; how to add an Ant and preview a card locally.
 
@@ -12,6 +12,13 @@ Tests: build claims that had none are now tested (`astro build` fails on a bad s
 fail, because `astro preview` sends no policy.
 
 Card format: `example_path` may also be under `crates/<name>/examples/` or `crates/<name>/tests/` (a workspace member). No change to the page.
+
+Tests: axe also runs in the dark colour scheme; new tests for registry, card and commit-SHA rules that mutation testing
+found unasserted.
+
+Card rule: a ready card may only install published crates and versions (read from the crates.io index).
+
+Card format: the guide now says what to put in each field, after a cold read.
 
 ## 0.1.18 - 2026-12-24 (allocated by pm-assist; docs and tests, not breaking)
 

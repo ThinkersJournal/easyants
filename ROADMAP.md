@@ -36,6 +36,11 @@ lines) under `examples/` or `tests/`, at the root or in `crates/<name>/`, that i
 | AlarmAnt (e6bb106) | (1) A live run end to end: its README says nothing has run against a real Firebase project or phone; ROADMAP rows A2 (sender) and A8 (CI, signing) are open. (2) Publish: `main` is 0.5.9, crates.io 0.5.4. (3) Stale text: the README says crates.io has only 0.0.0; the Cargo `description` says the Android app and senders are not built. (4) A developer quickstart and root example (none today; the root is a package, so `examples/hello.rs` is compiled by its `--all-targets` CI). (5) A decision whether a failed daily self-test that is only logged is acceptable for `ready`. |
 | EpistemologicAnt (f70b92a) | Answered by the lane 2026-12-24 (via pm-ants). (1) Ruling: 0.0.x is ready for trying, not for depending on in production. The card may promise eight crates published (umbrella plus seven, at 0.0.8, crates.io read 2026-12-23), each README program compiled, tests, a mutation record; it must not promise API stability ("early, expect breaking changes" stays). (2) The umbrella README's "revision is opt-in" is true only on main (0.0.19); the lane rewords it in its own PR, and `main` is now 0.0.20, which the PM is publishing. (3) Nine crates in the repo, eight on crates.io, `-revision` not. (4) Excerpt: `crates/epistemologicant-credence/examples/combine.rs` lines 5-16 (checked against origin/main of epistemologicant 2026-12-24); CI builds and runs it. Open: the card stays not-ready until the PM publishes 0.0.20 and the README reword lands. |
 
-SurfaceAnt needs no change: the card format now accepts `crates/<name>/examples/` (2026-12-23), so its draft can be
-committed as written. Its CI builds and runs that example (`cargo test --workspace --all-features`, then
+SurfaceAnt's draft path needs no change: the card format now accepts `crates/<name>/examples/` (2026-12-23), so its draft can be
+committed. Its CI builds and runs that example (`cargo test --workspace --all-features`, then
 `cargo run -p surfaceant-client --example hello`, read at `f2feb57`).
+
+The four ready drafts, checked against their published crates, read 2026-12-24T11:14Z (control `serde` 1.0.230):
+`sortant` 0.2.14, `ml-convertant` 0.1.31, `mcpant` 0.2.0, `surfaceant-client` 0.3.2. Each draft's excerpt is identical in the
+published crate and at the repository's `main`. The `mcpant` and `surfaceant-client` examples did not build with the drafts'
+one-crate `cargo add`, so both snippets now add the other crates the shown lines need. Check again when a card is committed.
