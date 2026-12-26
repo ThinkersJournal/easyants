@@ -44,7 +44,7 @@ Without `example_lines` the whole file is shown, so a longer file needs a range.
 slug = "widgetant"                 # lowercase, unique
 name = "WidgetAnt"
 group = "web"                      # the group id: foundations, web or running (titles: Foundations, Web and APIs, Running and shipping)
-repo = "ThinkersJournal/widgetant" # owner/name; omit while there is no public repository
+repo = "ThinkersJournal/widgetant" # owner/name, any public GitHub owner; omit while there is no public repository
 card = "required"                  # the card file is on the default branch
 # ref = "v0.1.0"                   # optional branch, tag or commit; default: the default branch
 ```
@@ -78,7 +78,7 @@ holding:
 - `registry.toml`: the `[[group]]` tables from `src/data/registry.toml` and your `[[ant]]` entry only;
 - `repos/<owner>/<name>/SHA`: one line, any 40 hexadecimal characters (it stands in for the commit);
 - `repos/<owner>/<name>/files/`: `easyants-card.toml` and the example, at the paths they have in your repository;
-- `repos/_index/<crate>`: for each crate a `ready` card installs, a file named like the crate holding its published versions, one per line (for example `0.1.0`). It stands in for the crates.io index, so the preview needs no network; without it the build says the crate is not published.
+- `repos/_index/<crate>`: only for a `ready` card (a not-ready card has no install, so needs none): for each crate it installs, a file named after the crate on crates.io (not the registry slug) holding its published versions, one per line (for example `0.1.0`). It stands in for the crates.io index, so the preview needs no network; without it the build says the crate is not published.
 
 The names only have to match between the registry and the folders; no real repository or token is used. Run `EASYANTS_FIXTURES=preview npm run build` (PowerShell:
 `$env:EASYANTS_FIXTURES="preview"; npm run build`, then `Remove-Item Env:EASYANTS_FIXTURES`) and `npm run preview` to
