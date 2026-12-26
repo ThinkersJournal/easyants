@@ -33,6 +33,8 @@ the code they run, not by a fresh run of each. "Hand" says what was read and why
 | 24 | `npm test` uses a server already on port 4321; `CI=1` makes it refuse to start | Hand: playwright.config.ts `reuseExistingServer: !process.env.CI`. Not run both ways | hand |
 | 25 | Licence MIT OR Apache-2.0 | Hand: package.json `license`, LICENSE-MIT and LICENSE-APACHE present | hand |
 | 26 | Site https://easyants.dev, domain registered 2026-10-28, not wired to a host | Hand: external fact, not testable here (docs/DEPLOY-DRAFT.md); the canonical link is tested (site.spec.ts home) | hand |
+| 27 | `repo` may be any public GitHub owner/name, not only ThinkersJournal | Code: src/lib/registry.ts:23 `REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/` accepts any owner and src/lib/sources.ts builds the GitHub API URL from it; tests use owner `o` (card-rules.spec.ts `ANT` = `o/demo`, "githubSource: sends the headers..." `o/r`), so another owner is accepted and fetched in tests | test (incidental, not a test named for it) |
+| 28 | In a preview, `repos/_index/<crate>` is needed only for a `ready` card and is named after the crate | Code: src/lib/load.ts:49 calls `checkPublished` for the crates a ready card names (cratesNamed); executed ticket 23:45:46Z used `_index/widgetant` for crate `widgetant`. A not-ready card has no `install_*` fields (card-rules.spec.ts "not-ready card...") so names no crate | test + executed |
 
 ## Site copy (src/pages/index.astro, 404.astro, AntCard.astro, BaseLayout.astro)
 
@@ -49,6 +51,6 @@ the code they run, not by a fresh run of each. "Hand" says what was read and why
 | S9 | Accessibility: no serious violations (light, dark, every card open, 404), heading order, no horizontal overflow on mobile | tests/a11y.spec.ts: all six tests above | test |
 | S10 | "Available now" lists released Ants; "Coming" lists the others | site.spec.ts: "ready Ants are collapsed cards..." and "the coming row has a status label and no example..." | test |
 
-Counts: 26 README rows = 15 test + 1 test-and-policy (12) + 1 hand-and-test (19) + 8 hand + 1 executed once (21); 10 site-copy rows, all test.
+Counts: 28 README rows = 17 test + 1 test-and-policy (12) + 1 hand-and-test (19) + 8 hand + 1 executed once (21); 10 site-copy rows, all test.
 Row 21 (the README's preview steps) was executed once by script, see the row.
 Mapped by reading, not by running: no test was run to write this file, and a test title that names a behaviour is not proof the assertion is tight (the mutation record for the loader code is in the PR text).
