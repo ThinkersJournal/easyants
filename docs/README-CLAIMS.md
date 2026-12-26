@@ -1,6 +1,6 @@
 # README and site-copy claims: each with a test, a named hand check, or UNTESTED
 
-Read at feat/rows-4 (README.md at 81e4d83). "Test" names the file and the test title; mapped by reading the titles and
+Read at feat/rows-4 (README.md at a03bc04). "Test" names the file and the test title; mapped by reading the titles and
 the code they run, not by a fresh run of each. "Hand" says what was read and why no test fits. UNTESTED is a gap, not a pass.
 
 ## README.md
@@ -27,7 +27,7 @@ the code they run, not by a fresh run of each. "Hand" says what was read and why
 | 18 | Add a line under `## Unreleased` in CHANGELOG.md; delete the draft and update ROADMAP row 5 | Hand: contribution process, checked by the reviewer (CODEOWNERS: @ciresnave). CHANGELOG.md has no `## Unreleased` heading today, which the README allows ("add that heading ... if it is not there"). No test | hand |
 | 19 | `npm test` builds from `tests/fixtures`; `npm run build` reads the real repositories | Hand: playwright.config.ts sets `EASYANTS_FIXTURES: 'tests/fixtures'` for the test server only; the wiring is tested by wire.spec.ts | hand + test |
 | 20 | A test in tests/hub.spec.ts names every required Ant; add the new slug in alphabetical order or it fails | hub.spec.ts: "the real registry parses; every Ant is pending except the ones named here..." (compares the list after `.sort()`, so alphabetical order is required) | test |
-| 21 | Preview a card with `EASYANTS_FIXTURES=preview npm run build`, using the `registry.toml` + `repos/<owner>/<name>/{SHA,files/}` layout | tests: dirSource reads the fixture layout (card-rules.spec.ts "dirSource: reads the fixture layout..."); wire.spec.ts for the env var. The README's steps end to end, including the PowerShell form and `npm run preview`: UNTESTED until the fresh-eyes trial below | UNTESTED (trial) |
+| 21 | Preview a card with `EASYANTS_FIXTURES=preview npm run build`, using the `registry.toml` + `repos/<owner>/<name>/{SHA,files/}` + `repos/_index/<crate>` layout, then `npm run preview` | Executed 2026-12-25 (ticket submitted 23:45:46Z, a03bc04): the commands were taken out of README.md by script and run in a scratch copy: `npm ci` exit 0; preview build, bash form, exit 0 (dist/index.html holds WidgetAnt and its example line); same in PowerShell form exit 0; `npm run preview` printed http://localhost:4321 and the page held WidgetAnt; `npx playwright install chromium` exit 0; `npm test` with CI=1 exit 0 (79 passed). Not run: `npm run dev`, and `npm run build` against the real repositories. The preview folder was built by script from the README's own toml blocks, one run | executed (one run) |
 | 22 | Needs Node 22.23.4 or newer (`.nvmrc`) | Hand: `.nvmrc` is `22.23.4` and package.json `engines.node` is `>=22.23.4` (read at 81e4d83); the CI Node version is not checked here | hand |
 | 23 | `npm ci`, `dev`, `build`, `test` exist; `npm test` runs CSP, zero-script, axe and source validation | Hand: package.json scripts read; suites map to security.spec.ts, a11y.spec.ts, hub.spec.ts/card-rules.spec.ts | hand |
 | 24 | `npm test` uses a server already on port 4321; `CI=1` makes it refuse to start | Hand: playwright.config.ts `reuseExistingServer: !process.env.CI`. Not run both ways | hand |
@@ -49,6 +49,6 @@ the code they run, not by a fresh run of each. "Hand" says what was read and why
 | S9 | Accessibility: no serious violations (light, dark, every card open, 404), heading order, no horizontal overflow on mobile | tests/a11y.spec.ts: all six tests above | test |
 | S10 | "Available now" lists released Ants; "Coming" lists the others | site.spec.ts: "ready Ants are collapsed cards..." and "the coming row has a status label and no example..." | test |
 
-Counts: 26 README rows = 15 test + 1 test-and-policy (12) + 1 hand-and-test (19) + 8 hand + 1 UNTESTED (21); 10 site-copy rows, all test.
-The UNTESTED row (21) is the README's preview steps; the fresh-eyes trial below takes it on.
+Counts: 26 README rows = 15 test + 1 test-and-policy (12) + 1 hand-and-test (19) + 8 hand + 1 executed once (21); 10 site-copy rows, all test.
+Row 21 (the README's preview steps) was executed once by script, see the row.
 Mapped by reading, not by running: no test was run to write this file, and a test title that names a behaviour is not proof the assertion is tight (the mutation record for the loader code is in the PR text).
