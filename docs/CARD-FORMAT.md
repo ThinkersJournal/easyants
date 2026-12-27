@@ -52,7 +52,7 @@ release (a lone `0.0.0` placeholder does not count), when a pinned `@version` is
 
 **The card and example are read from the repository, but `cargo add` installs the published crate.** By default the
 build reads the default branch, which may be ahead of crates.io. Check that the shown lines work with the newest
-published version, and do not show API that is not published yet. If the two differ, add a `ref` (a release tag) to your own
+published version, and do not show API that is not published yet. If the two differ, add a `ref` (push a release tag first, then name it) to your own
 registry entry.
 
 ### The example is never retyped

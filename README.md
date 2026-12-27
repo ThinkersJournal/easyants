@@ -44,7 +44,7 @@ Without `example_lines` the whole file is shown, so a longer file needs a range.
 slug = "widgetant"                 # lowercase, unique
 name = "WidgetAnt"
 group = "web"                      # the group id: foundations, web or running (titles: Foundations, Web and APIs, Running and shipping); pick the closest, the maintainers may regroup it when they review
-repo = "ThinkersJournal/widgetant" # owner/name, any public GitHub owner; omit while there is no public repository
+repo = "ThinkersJournal/widgetant" # owner/name, any public GitHub owner; needed for `card = "required"`; omit only while there is no public repository (then the entry is `pending`)
 card = "required"                  # the card file is on the default branch
 # ref = "v0.1.0"                   # optional branch, tag or commit; default: the default branch
 ```
@@ -82,7 +82,7 @@ holding:
 
 The names only have to match between the registry and the folders; no real repository or token is used. Run `EASYANTS_FIXTURES=preview npm run build` (PowerShell:
 `$env:EASYANTS_FIXTURES="preview"; npm run build`, then `Remove-Item Env:EASYANTS_FIXTURES`) and `npm run preview` to
-open the page at the address it prints. (`EASYANTS_FIXTURES` is a folder relative to the repository root. The build writes `dist/`, which git ignores; run a plain `npm run build` afterwards to get the real site back.) Do not commit the folder (`preview/` is in `.gitignore`).
+open the page at the address it prints (it printed `http://localhost:4321` when the README steps were run, 2026-12-25). (`EASYANTS_FIXTURES` is a folder relative to the repository root. The build writes `dist/`, which git ignores; run a plain `npm run build` afterwards to get the real site back.) Do not commit the folder (`preview/` is in `.gitignore`).
 
 ## Build and test
 
