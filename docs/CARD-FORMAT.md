@@ -52,7 +52,7 @@ release (a lone `0.0.0` placeholder does not count), when a pinned `@version` is
 
 **The card and example are read from the repository, but `cargo add` installs the published crate.** By default the
 build reads the default branch, which may be ahead of crates.io. Check that the shown lines work with the newest
-published version, and do not show API that is not published yet. If the two differ, add a `ref` (push a release tag first, then name it) to your own
+published version, and do not show API that is not published yet. If the two differ, add a `ref` (push a release tag first, then name it; the card file and the example are then read at that tag, so both must exist there) to your own
 registry entry.
 
 ### The example is never retyped
@@ -115,5 +115,5 @@ code runs in both; `tests/hub.spec.ts` carries one negative control per rule abo
 ## Adding or changing an Ant
 
 1. In the Ant's repository: add `easyants-card.toml` and an `examples/` file the Ant's CI runs.
-2. In the hub: set that Ant's entry to `card = "required"` (it works as `pending` meanwhile, with a build warning).
+2. In the hub: set that Ant's entry to `card = "required"`. (Order: the README's "Adding an Ant" merges the card first. Listing the entry as `pending` before the card exists also works, with a build warning once the file appears.)
 3. Moving an Ant between groups, or listing a new one, is a registry change; nothing else in the hub changes.
