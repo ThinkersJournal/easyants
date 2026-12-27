@@ -1,3 +1,5 @@
+# Refreshed 2026-12-27T05:4xZ: published mcpant 0.2.0 on crates.io (control serde 1.0.230); excerpt and whole file identical in the crate and at origin/main 5362f66;
+# tools/check-excerpts.mjs compiled the whole example against the published crate (green; self-test red then green). The card promises the published version only.
 name = "MCPAnt"
 sentence = "A host layer over rmcp for Model Context Protocol servers in Rust, with each layer an opt-in feature."
 status = "ready"
