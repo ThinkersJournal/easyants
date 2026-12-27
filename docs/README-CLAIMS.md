@@ -72,3 +72,13 @@ Read with `git show origin/main:<path>` in each Ant's own checkout after `git fe
 | O3 | OntologicAnt sentence: "graphs, taxonomy and parts, identity, constraints and alignment, with a reason on every result" | Cargo.toml of `ontologicant-kinds` says taxonomy closure and mereology; "identity, constraints and alignment" and "a reason on every result" not checked beyond the `verdict.reasons` loop in the excerpt | UNTESTED beyond kinds |
 
 No claim contradicted either Ant's origin/main. Findings go to pm-ants, not into their READMEs.
+
+## "Available now" and example-in-CI sentences (pm-ants pick, 2026-12-27)
+
+Read at each Ant's `origin/main` after `git fetch` on 2026-12-27 (configurant 3309ea9, PersistAnt c20ed9f, capant 9e94575, secretant 865432e, semanticant f314d5a, sageant ff71c55, httpant 25aa47a, releaseant 493b89b), `.github/workflows/*.yml` and README.md read with `git show`; grep for `example|cargo test|all-targets|--workspace`.
+
+| # | Sentence | Evidence | State |
+|---|---|---|---|
+| P1 | On the page: "A card is here only if every crate it names was found on crates.io when this page was built." | `loadOne` calls `checkPublished` for each crate named by `install_url`/`install_snippet`; a card naming an unpublished version fails the build (tests/build.spec.ts "astro build exits non-zero and names the Ant on a card naming an unpublished version", with the untouched-fixture control build); real build 2026-12-27 against crates.io passed with 8 ready cards | test |
+| P2 | (f) "examples run in CI", per card | NOT put on the page. Workflows show examples are COMPILED (`--all-targets` or `cargo test` build examples) for every Ant listed, but a RUN of the shown example is not visible in a workflow for any of them (capant runs a different example, `capant_check`; releaseant runs a README test). Only the READMEs of configurant (line 19, "CI runs it") and PersistAnt (line 38, "CI builds and runs that") claim it; not traced to a step here | UNTESTED; page silent |
+| P3 | (e) a combined example of several Ants | none found: no README or example read combines two Ants (the cross-references are feature flags, e.g. configurant's `persistant` feature); page silent | omitted |

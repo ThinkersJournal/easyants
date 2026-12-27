@@ -148,7 +148,7 @@ test('a coming card: status and group are separated in the text itself, and the 
 
 test('the available section says what the line under each example means', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#available + p')).toHaveText("Each example is a file from that Ant's own repository, shown as it was at the commit named under it.");
+  await expect(page.locator('#available + p')).toHaveText("Each example is a file from that Ant's own repository, shown as it was at the commit named under it. A card is here only if every crate it names was found on crates.io when this page was built.");
   // control: that line is the one each card prints
   await expect(page.locator('.src').first()).toContainText(' @ ');
 });
