@@ -1,4 +1,4 @@
-# Refreshed 2026-12-27T05:4xZ: published surfaceant-client 0.3.2 on crates.io (control serde 1.0.230); excerpt and whole file identical in the crate and at origin/main b361377;
+# Refreshed 2026-12-27T05:42Z: published surfaceant-client 0.3.2 on crates.io (control serde 1.0.230); excerpt and whole file identical in the crate and at origin/main b361377;
 # tools/check-excerpts.mjs compiled the whole example against the published crate (green; self-test red then green). The card promises the published version only.
 name = "SurfaceAnt"
 sentence = "Reach a program on your machine from outside without opening a port, over one outbound WebSocket to a relay."
