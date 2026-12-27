@@ -80,5 +80,22 @@ Read at each Ant's `origin/main` after `git fetch` on 2026-12-27 (configurant 33
 | # | Sentence | Evidence | State |
 |---|---|---|---|
 | P1 | On the page: "A card is here only if every crate it names was found on crates.io when this page was built." | `loadOne` calls `checkPublished` for each crate named by `install_url`/`install_snippet`; a card naming an unpublished version fails the build (tests/build.spec.ts "astro build exits non-zero and names the Ant on a card naming an unpublished version", with the untouched-fixture control build); real build 2026-12-27 against crates.io passed with 8 ready cards | test |
-| P2 | (f) "examples run in CI", per card | NOT put on the page. Workflows show examples are COMPILED (`--all-targets` or `cargo test` build examples) for every Ant listed, but a RUN of the shown example is not visible in a workflow for any of them (capant runs a different example, `capant_check`; releaseant runs a README test). Only the READMEs of configurant (line 19, "CI runs it") and PersistAnt (line 38, "CI builds and runs that") claim it; not traced to a step here | UNTESTED; page silent |
+| P2 | (f) "examples run in CI", per card | NOT put on the page. Workflows show examples are COMPILED (`--all-targets` or `cargo test` build examples) for every Ant listed, but a RUN of the shown example is not visible in a workflow for any of them (capant runs a different example, `capant_check`; releaseant runs a README test). Only the READMEs of configurant (line 19, "CI runs it") and PersistAnt (line 38, "CI builds and runs that") claim it. **PersistAnt traced 2026-12-27 (pm-ants, re-read by this lane):** `.github/workflows/ci.yml` at c20ed9f, "cargo run --locked -q -p persistant --features registry --example hello" (the README-sized example the card shows, commented as run, not only built); run 52037422409 on c20ed9fd, created 2026-12-27T01:21:53Z, conclusion success (`gh run view`, run-level: the step and the two OS jobs are pm-ants's read, not mine). configurant line 19: still untraced | PersistAnt: verified (run-level); the page does not say it, no per-card field; configurant: UNTESTED |
 | P3 | (e) a combined example of several Ants | none found: no README or example read combines two Ants (the cross-references are feature flags, e.g. configurant's `persistant` feature); page silent | omitted |
+
+## The eight ready cards in the real build (read 2026-12-27, each Ant's `origin/main`; crates.io API for versions)
+
+What the page says about each card is read from the Ant's own `easyants-card.toml` at build time; this table records the facts a visitor leans on. Method: `git show origin/main:easyants-card.toml` and `...:<example_path>` after `git fetch`; the line count is `example_lines` (or the whole file) against the file's length; versions are `max_version` from crates.io, taken by script (`registry 1.3.0` below is the script reading `--features registry` as a crate name: not a claim). Not run here: compiling any excerpt (`tools/check-excerpts.mjs` does that, last green 2026-12-25 for SurfaceAnt and OntologicAnt only).
+
+| Card | Ant at origin/main | Example (path, lines, count of file) | crates.io | Install line | State |
+|---|---|---|---|---|---|
+| ConfigurAnt | configurant@3309ea9 | examples/quickstart.rs [2,11] = 10 of 11 | configurant 0.15.7 | `cargo add configurant` | read; excerpt compile not re-run |
+| PersistAnt | PersistAnt@c20ed9f | examples/hello.rs [2,11] = 10 of 11 | persistant 0.30.21 | `cargo add persistant --features registry` | read; compile not re-run |
+| CapAnt | capant@9e94575 | examples/card.rs [2,11] = 10 of 11 | capant 0.1.38 | `cargo add capant` | read; compile not re-run |
+| SecretAnt | secretant@865432e | examples/quickstart.rs [3,12] = 10 of 12 | secretant 0.3.9 | `cargo add secretant` | read; compile not re-run |
+| SemanticAnt | semanticant@f314d5a | examples/quickstart.rs [2,10] = 9 of 10 | semanticant-pack 0.1.2, semanticant-value 0.1.2 | `cargo add semanticant-value semanticant-pack` | read; the example opens `packs/en/number-words`, whose shipping with the crate is UNTESTED |
+| SageAnt | sageant@ff71c55 | examples/hello.rs [2,10] = 9 of 10 | sageant 0.5.9 | `cargo add sageant` | read; compile not re-run |
+| HTTPAnt | httpant@25aa47a | examples/hello.rs [2,11] = 10 of 11 | httpant 0.10.10 | `cargo add httpant` | read; compile not re-run |
+| ReleaseAnt | releaseant@493b89b | examples/hello.sh whole file = 4 of 4 | releaseant 0.1.13 | `cargo install releaseant` | read; a shell file, not compiled |
+
+All eight: example at most 10 lines (the card rule, also enforced by the build), every crate the install line names exists on crates.io. Sentences are the Ants' own and are not checked here beyond the reader trial (docs/READER-TRIAL-2.md).
