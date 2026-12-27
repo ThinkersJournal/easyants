@@ -248,6 +248,7 @@ test('messages: the example-too-long hint appears only when no lines were chosen
   expect(() => pickExample(long, undefined, 'w')).toThrow(`the example is ${MAX_EXAMPLE_LINES + 1} lines, the limit is ${MAX_EXAMPLE_LINES} (set \`example_lines\` to show part of the file)`);
   expect(() => pickExample(long, [1, MAX_EXAMPLE_LINES + 1], 'w')).toThrow(new RegExp(`the limit is ${MAX_EXAMPLE_LINES}$`));
   expect(() => parseRegistry('not = [valid')).toThrow(/not valid TOML \(.{2,}\)/);
+  refuses('not = [valid', /not valid TOML \(.{2,}\)/); // card.ts:52, the first line of the parser message, not its first character
   expect(() => parseRegistry(GROUP + ANT.replace('"DemoAnt"', '" "'))).toThrow(/registry: ant demo: `name` must be a non-empty string/);
 });
 
