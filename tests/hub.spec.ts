@@ -355,7 +355,15 @@ test('the README says what the hub does not check, and what a group is, in the w
 test('the README says who decides a listing and who rules on a disputed card, in the PM-relayed wording', () => {
   const readme = readFileSync(join(process.cwd(), 'README.md'), 'utf8').replace(/\s+/g, ' ');
   expect(readme).toContain('The hub lists the Ant suite; anyone may ask for a listing by opening an issue, and CireSnave decides each one.');
-  expect(readme).toContain("A card is the project's own claim and the hub CI checks it; a dispute goes to an issue on the hub repo and the PM decides, naming CireSnave only for a case that needs a ruling.");
+  expect(readme).toContain("A card is the project's own claim and the hub's live build checks it after it lands; a dispute goes to an issue on the hub repo and the PM decides, naming CireSnave only for a case that needs a ruling.");
+  // what the sentence says is true of the workflows: the live build reads real cards on push to main and is not a pull_request job; the PR job uses fixtures
+  const live = readFileSync(join(process.cwd(), '.github', 'workflows', 'live-build.yml'), 'utf8');
+  const ci = readFileSync(join(process.cwd(), '.github', 'workflows', 'ci.yml'), 'utf8');
+  expect(live).toMatch(/^on:[\s\S]*?^\s+push:\s*\n\s+branches: \[main\]/m);
+  expect(live).not.toMatch(/^\s+pull_request:/m);
+  expect(live).not.toContain('EASYANTS_FIXTURES');
+  expect(ci).toMatch(/^\s+pull_request:/m);
+  expect(ci).toContain('EASYANTS_FIXTURES: tests/fixtures');
   // no repo link is invented while the hub repo's name is unsettled
   expect(readme).not.toMatch(/issue on \[?the hub repo\]?\(/);
 });
