@@ -62,6 +62,10 @@ card = "required"                  # the card file is on the default branch
 Ants show in the order listed within their group, so put yours after the last entry of its group in the file. If the Ant has no card file yet, use `card = "pending"` and add
 `sentence = "..."` and `status_label = "..."` to the entry; with `card = "required"` those two are refused here.
 
+The hub does not read your CI. On each build it asks GitHub for `easyants-card.toml` and the example file at one commit, and the crates.io index for each crate the install line names, and for nothing else; so nothing the hub checks depends on your having CI. It also does not run or compile the example (`tools/check-excerpts.mjs` compiles one against the published crate when someone runs it by hand; it is not part of CI).
+
+A group is only the heading an Ant is listed under. The page lists Ants by group, then in the order they appear in the file, and a coming card prints its group's title after its status. The groups are the `[[group]]` tables at the top of `src/data/registry.toml` (Foundations, Web and APIs, Running and shipping), written there as a first proposal that may be renamed or regrouped; an entry's `group` must be one of their ids.
+
 In the same pull request, add one line naming the Ant (for example `Added WidgetAnt to the hub.`) under `## Unreleased` in `CHANGELOG.md` (add that heading above the
 newest version if it is not there). If the Ant has a draft in `docs/card-drafts/` (a file named `<slug>.toml`), delete the draft and update its row
 in the table under item 5 of [ROADMAP.md](ROADMAP.md) (only if you can find a draft with your Ant's name; most new Ants have none).

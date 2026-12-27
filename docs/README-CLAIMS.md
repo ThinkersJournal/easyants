@@ -99,3 +99,14 @@ What the page says about each card is read from the Ant's own `easyants-card.tom
 | ReleaseAnt | releaseant@493b89b | examples/hello.sh whole file = 4 of 4 | releaseant 0.1.13 | `cargo install releaseant` | read; a shell file, not compiled |
 
 All eight: example at most 10 lines (the card rule, also enforced by the build), every crate the install line names exists on crates.io. Sentences are the Ants' own and are not checked here beyond the reader trial (docs/READER-TRIAL-2.md).
+
+## Two README sentences added 2026-12-27 (pm-ants questions 3 and 4; source only, no policy)
+
+Read at claims-census-2 after the edit; "grep for check-excerpts over .github and package.json = 0 hits; the same grep over README.md finds the new sentence" (control).
+
+| # | Sentence | Evidence | State |
+|---|---|---|---|
+| R1 | "The hub does not read your CI": a build asks for the card file and the example at one commit, and the crates.io index for the crates the install line names, and for nothing else | hub.spec.ts "the loader asks only for the card file and the example, never for the Ant's CI" (the file requests recorded, equal to the card and the example); src/lib/load.ts lines 43-62 read; "crates.io index" half: build.spec / hub.spec "the build FAILS on a ready card naming a crate or version that is not on crates.io" | test |
+| R2 | The hub does not run or compile the example; `tools/check-excerpts.mjs` is run by hand and is not part of CI | grep over `.github` and `package.json` = 0 hits for `check-excerpts` (README-CLAIMS row 9: not wired into CI) | read (absence with control) |
+| R3 | A group is only the heading an Ant is listed under; the page lists by group, then in file order; a coming card prints its group title after its status | hub.spec.ts "Ants show in registry order: by group, then in the order listed..."; site.spec.ts "a coming card: status and group are separated in the text itself..." | test |
+| R4 | The groups are the `[[group]]` tables at the top of registry.toml, a first proposal that may be renamed or regrouped; an entry's `group` must be one of their ids | src/data/registry.toml lines 9 and 13-23 (comment and tables); src/lib/registry.ts:57 (`group` must name a `[[group]]` id); hub.spec.ts "the README says what the hub does not check, and what a group is ..." checks every registry title appears in the README | test + read |

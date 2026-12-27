@@ -326,3 +326,26 @@ test('githubSource reads versions from the sparse index and drops yanked ones', 
   await expect(src.versions('abc')).rejects.toThrow(/HTTP 403/);
   expect(calls.map((c) => c.url)).toEqual(['de/mo/demo', '2/ab', '3/a/abc'].map((p) => `https://index.crates.io/${p}`));
 });
+
+// ---- what the hub reads, and what a group is (README, pm-ants 2026-12-27 questions 3 and 4) ------------------------
+test('the loader asks only for the card file and the example, never for the Ant\'s CI', async () => {
+  const asked: string[] = [];
+  const inner = mem({ 'o/demo': goodRepo() });
+  await loadCards(parseRegistry(REGISTRY), {
+    resolve: (repo, ref) => inner.resolve(repo, ref),
+    versions: (crate) => inner.versions(crate),
+    file: (repo, sha, path) => (asked.push(path), inner.file(repo, sha, path)),
+  });
+  expect(asked).toEqual([CARD_FILE, 'examples/hello.rs']);
+  expect(asked.some((p) => p.startsWith('.github'))).toBe(false); // control: that is what a CI read would look like
+});
+
+test('the README says what the hub does not check, and what a group is, in the words of the code and the registry', () => {
+  const readme = readFileSync(join(process.cwd(), 'README.md'), 'utf8').replace(/\s+/g, ' ');
+  expect(readme).toContain('The hub does not read your CI');
+  const reg = readFileSync(join(process.cwd(), 'src', 'data', 'registry.toml'), 'utf8');
+  const titles = [...reg.matchAll(/^title = "([^"]+)"/gm)].map((m) => m[1]);
+  expect(titles.length).toBeGreaterThan(0);
+  for (const t of titles) expect(readme, `group title ${t}`).toContain(t);
+  expect(readme).toContain('A group is only the heading an Ant is listed under');
+});
