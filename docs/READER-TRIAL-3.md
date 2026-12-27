@@ -25,3 +25,13 @@ Re-read of round 1's five edits (name spelling, who checks CI, group choice, `re
 Edits made after round 2: `repo` required (hub.spec.ts "required with a repo"), the address (`http://localhost:4321`, executed 2026-12-25, README-CLAIMS row 21), tag first. Not made: the not-ready block (README l.36 already names the rule; a block is layout), and the four not-fixable entries.
 
 Stop rule: verified fixable 6 -> 4 (not equal, not 0). **Stopped at round 2, not converged; the three edits after round 2 not re-read.**
+
+## Round 3 (readme3 of 876b777d, fresh Sonnet, same prompt and role)
+
+Re-read of round 2's four edits (`repo` required, preview address, tag before `ref`, the not-ready block): none is raised again; the `ref` entry returns in a finer form (the tag must exist before the PR and hold the card and example), counted below.
+
+21 entries, by kind, each checked against the text the reader had: 3 fine by the reader's own word; 7 already answered (preview l.5, GitHub only, groups contiguous, `GITHUB_TOKEN` only lifts the limit at CARD-FORMAT l.213, the file path named, why a plain build follows a preview build, "nothing deploys yet"); 4 repeats of round 2's not-fixable-from-a-source set (the CI snippet and who verifies CI, what "closest" group means, the hand-made preview folder); **4 fixable from a source**: the Node version sits at l.100, after `npm ci` (source `.nvmrc`, package.json `engines`); "publish first, then merge the card" is a clause, not step 0; the `ref` tag must be pushed and hold the card and example (source: files are read at the resolved SHA, hub.spec.ts); CARD-FORMAT "Adding or changing an Ant" puts the hub step first while the README says "in this order"; 3 not from any source in this repository (can an outsider list a non-"Ant" crate, who decides when `ready` is disputed, the CireSnave quote at the top of CARD-FORMAT is background).
+
+Edits made (b44290a5): Node version and "publish the crate, then merge the card" at the top of the steps; the `ref` sentence; CARD-FORMAT step 2 reconciled with the README order. Suite 82 passed.
+
+Stop rule: fixable-from-a-source count 4 (round 2) and 4 (round 3): two equal counts of the same kind, with a reason: the second round's four are finer layers under the same README, not the first round's items returning (only `ref` returned, narrower). **Stopped at round 3 on the equal-counts rule, not at verified 0; the four edits after round 3 not re-read.** The not-from-a-source entries (outsider listing, disputes, CI snippet, group meanings) are decisions for pm-ants / CireSnave.
