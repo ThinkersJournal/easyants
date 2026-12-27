@@ -44,6 +44,7 @@ The four ready drafts, checked against their published crates, read 2026-12-24T1
 `sortant` 0.2.14, `ml-convertant` 0.1.31, `mcpant` 0.2.0, `surfaceant-client` 0.3.2. Each draft's excerpt is identical in the
 published crate and at the repository's `main`. The `mcpant` and `surfaceant-client` examples did not build with the drafts'
 one-crate `cargo add`, so both snippets now add the other crates the shown lines need. Check again when a card is committed.
+**Refreshed 2026-12-27** (read after `git fetch`; crates.io unchanged since 12-24, control `serde` 1.0.230): `sortant` 0.2.14 (main d57a5ee), `ml-convertant` 0.1.31 (76ed425), `mcpant` 0.2.0 (5362f66), `surfaceant-client` 0.3.2 (b361377). Each excerpt and whole example file is byte-identical in the published crate and at `origin/main`; `tools/check-excerpts.mjs` compiled each whole file against the published crate with the draft's own `cargo add` line, green for all four, after its self-test showed known-good green and known-bad red. Main having moved past the crate (for example sortant main at 0.2.20) does not change a card: it promises the published version.
 
 6. TypeScript stays on 6 (pm-ants ruling 2026-12-24; read the same day). The newest 6.x is 6.0.3 (`npm view typescript versions`, control
    5.9.3 listed); 7.1.2 is latest. `@astrojs/check` 0.9.12 (latest) has peer `typescript ^5.0.0 || ^6.0.0`, and with `typescript@7.1.2`
