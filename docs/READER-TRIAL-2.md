@@ -29,3 +29,17 @@ Re-read of round 1's edits: the AntSpawn "no link" entry is gone (the card now s
 New entries, checked against the page text: the page is silent on these, so each is a true gap, but each is an addition to the page, not a fix to wrong text, and none is the hub's to answer alone: (a) what "Available now" means (published on crates.io); (b) who maintains the repositories and why two owners appear (ThinkersJournal, ciresnave); (c) minimum Rust version and stability per Ant (no card field carries either; 1 hit for a version number on the page); (d) no ETA or order for "Coming"; (e) how the Ants relate and whether they combine; (f) whether the shown examples are tested in CI. Ant-owned again: ConfigurAnt/PersistAnt/SemanticAnt/SageAnt/HTTPAnt/ReleaseAnt terms and examples (same cards as round 1, plus SemanticAnt `packs/en/number-words` source and SageAnt CLI install line, both new and card-owned).
 
 Stop rule: verified hub-copy count 4 -> 6 (different kinds: round 2's are additions the page never promised). Not converged. **Stopped at round 2, not converged; round 2's own edits (none made after reading it) not re-read.** pm-ants to pick which of (a)-(f) go on the page; (f) needs a fact the hub does not hold (each Ant's CI), so it should not be claimed without a card field.
+
+## Round 3 (page3, built from the sources of bd4488d, real cards, 134 lines, fresh Sonnet reader, same prompt)
+
+Edits after round 2 were re-read: (a) "A card is here only if every crate it names was found on crates.io when this page was built": the reader took it as "published and installable", which is the intended meaning, so no entry remains on it. The AntSpawn link and caption edits from round 1 stay closed (no entry on the link; the caption entry is again only "are the examples tested", which is (f)).
+
+Every other entry, checked against page3 and the pm-ants pick of 2026-12-27:
+
+| Kind | Entries | Disposition |
+|---|---|---|
+| Declined by pm-ants pick | examples tested (f, no verified per-card fact; docs/README-CLAIMS.md P2); how Ants fit together (e, none found; P3); dates for Coming (d); version, stability, maintainers (b, c); getting started (by design) | not on the page |
+| Ant-owned (already sent as FINDING) | jargon and example gaps on ConfigurAnt, PersistAnt, CapAnt, SecretAnt, SemanticAnt, SageAnt, HTTPAnt, ReleaseAnt; "Name reserved" and AntSpawn "(Windows)" wording (WebHostAnt, AntSpawn status_label) | routed |
+| Hub copy, newly verified and fixable | 0 | |
+
+Stop rule met: verified new hub-copy gaps 0, and round 2 and round 3 carry the same entries by kind (declined or Ant-owned, nothing the hub can fix and read from a source). Reader's one sentence again matches the intent. Converged for hub copy; the two named UNTESTED rows (O2, O3, and P2) stay open.
