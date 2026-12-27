@@ -41,3 +41,14 @@ Next batch: claims 11-20 (taken at once, below).
 | 20 | The card's install and project-page links go to `install_url` and `docs` | site.spec.ts: "a card links to its own install_url and docs, and the two are not swapped" | test |
 
 Population: 24 claims. Mapped after batch 2: 20 (19 by test title, 1 hand). Not yet mapped: 4 (21 `ref` pins a tag when the default branch is ahead of crates.io; 22 a root `examples/` folder in a workspace with no root package is compiled by nothing; 23 `ci.yml` builds from fixtures with no network and one negative control per rule; 24 GitHub pauses scheduled workflows after 60 days of no activity). Mapped by reading titles, not a fresh run of each.
+
+## Batch 3 (claims 21-24), read 2026-12-27 at claims-census-2
+
+| # | Claim | Test or run | State |
+|---|---|---|---|
+| 21 | `ref` names a branch, tag or commit and is what gets resolved (default: the default branch), so a tag pins what the card shows when the default branch is ahead of crates.io | hub.spec.ts: "`ref` is what gets resolved (default: HEAD), and the files are read at the SHA it resolved to"; "the registry refuses a malformed `ref`..." The clause "the default branch may be ahead of crates.io" is a fact about each Ant, true on 2026-12-27 for sortant (main 0.2.20, crate 0.2.14) | test + read |
+| 22 | A root `examples/` folder in a workspace with no root package is compiled by nothing | Hand: a statement about Cargo, not read from Cargo's documentation here; the hub's own rule (`EXAMPLE_PATH`, src/lib/card.ts:14) accepts a root `examples/` path either way | UNTESTED (external fact) |
+| 23 | `ci.yml` builds and tests from `tests/fixtures` with no network, and `tests/hub.spec.ts` carries one negative control per rule | `.github/workflows/ci.yml` sets `EASYANTS_FIXTURES: tests/fixtures` (line 81, read); "one negative control per rule" was not counted rule by rule here | read (fixtures); "one per rule" UNTESTED |
+| 24 | GitHub pauses scheduled workflows after 60 days without activity | Hand: an external GitHub behaviour, not read from GitHub's documentation here | UNTESTED (external fact) |
+
+Population 24 claims: 24 now carry a state; 20 by test title (19 + #21), 1 hand (10), 1 read + untested (23), 2 untested external facts (22, 24). A test title that names a behaviour is not proof the assertion is tight.
