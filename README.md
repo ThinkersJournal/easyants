@@ -22,13 +22,13 @@ request to this repository (from a fork or a branch, against `main`), reviewed a
 root, and the example it names (any small program or test your CI already builds and runs, for example one that makes the call you want shown; a workflow step running `cargo test` over it is enough). Merge both before part 2, because the hub reads the default branch:
 
 ```toml
-name = "WidgetAnt"                 # must equal the registry's `name`
+name = "WidgetAnt"                 # the project's own spelling; must equal the registry's `name` (any non-empty text; no suffix is required)
 sentence = "One line, at most 160 characters, saying what it does."
 status = "ready"                   # ready: a developer can use it today. Otherwise not-ready.
 install_url = "https://crates.io/crates/widgetant"
 install_snippet = "cargo add widgetant"   # optional, one line
 docs = "https://github.com/ThinkersJournal/widgetant"   # the Ant's own page
-example_path = "examples/hello.rs" # under examples/ or tests/, at the root or in crates/<name>/; your own CI must build it; see [docs/CARD-FORMAT.md](docs/CARD-FORMAT.md)
+example_path = "examples/hello.rs" # under examples/ or tests/, at the root or in crates/<name>/; your own CI must build it (the hub cannot see your CI: whoever writes the card checks that); see [docs/CARD-FORMAT.md](docs/CARD-FORMAT.md)
 example_lines = [3, 12]            # optional: first and last line, 1-based, inclusive
 ```
 
@@ -43,7 +43,7 @@ Without `example_lines` the whole file is shown, so a longer file needs a range.
 [[ant]]
 slug = "widgetant"                 # lowercase, unique
 name = "WidgetAnt"
-group = "web"                      # the group id: foundations, web or running (titles: Foundations, Web and APIs, Running and shipping)
+group = "web"                      # the group id: foundations, web or running (titles: Foundations, Web and APIs, Running and shipping); pick the closest, the maintainers may regroup it when they review
 repo = "ThinkersJournal/widgetant" # owner/name, any public GitHub owner; omit while there is no public repository
 card = "required"                  # the card file is on the default branch
 # ref = "v0.1.0"                   # optional branch, tag or commit; default: the default branch
@@ -53,7 +53,7 @@ Ants show in the order listed within their group, so put yours after the last en
 `sentence = "..."` and `status_label = "..."` to the entry; with `card = "required"` those two are refused here.
 
 In the same pull request, add one line naming the Ant (for example `Added WidgetAnt to the hub.`) under `## Unreleased` in `CHANGELOG.md` (add that heading above the
-newest version if it is not there). If the Ant has a draft in `docs/card-drafts/`, delete the draft and update its row
+newest version if it is not there). If the Ant has a draft in `docs/card-drafts/` (a file named `<slug>.toml`), delete the draft and update its row
 in the table under item 5 of [ROADMAP.md](ROADMAP.md) (only if you can find a draft with your Ant's name; most new Ants have none).
 
 Then run `npm run build` (reads the real repositories and the network; it fails until step 1 is merged, so before that use

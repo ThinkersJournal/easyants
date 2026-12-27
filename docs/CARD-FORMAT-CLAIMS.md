@@ -2,7 +2,7 @@
 
 Read at claims-census-2 54b559fc, 2026-12-27. "Test" names the file and test title, mapped by reading titles, not by a fresh run (the full suite passed 81 at 8d73586 plus the registry line). A title that names a behaviour is not proof the assertion is tight. Claims are counted as separate checkable statements in the file; the count is mine, one reader, one pass.
 
-**Population: 24 claims in docs/CARD-FORMAT.md. Mapped in this batch: 10. Not yet mapped: 14 (listed below, by number, so the next batch takes them in order).**
+**Population: 24 claims in docs/CARD-FORMAT.md. Batch 1 mapped 10; batch 2 (below) mapped 10 more; 4 remain.**
 
 ## Batch 1 (claims 1-10)
 
@@ -23,4 +23,21 @@ Read at claims-census-2 54b559fc, 2026-12-27. "Test" names the file and test tit
 
 11 a missing file is `null` only when the repository answered, and a network error, rate limit or server error is retried once then fails; 12 `GITHUB_TOKEN` only lifts the rate limit; 13 one Ant is read at one commit (the SHA resolved from `ref` or the default branch); 14 the build collects every failing Ant and names each, never falls back, never renders a partial page; 15 a `name` that disagrees with the registry fails; 16 `install_url` and `docs` must be https; 17 an `example_path` outside examples/ or tests/ (or a workspace member's) is refused; 18 `example_lines` is 1-based inclusive and bounded; 19 the page prints `From ...` or `Excerpt from ...` with the short SHA; 20 the card's "Install" and "project page" links go to `install_url` and `docs`; 21 the default branch may be ahead of crates.io and `ref` pins a tag; 22 a root `examples/` folder in a workspace with no root package is not compiled by anything; 23 `ci.yml` builds from the fixtures with no network and `tests/hub.spec.ts` carries one negative control per rule; 24 GitHub pauses scheduled workflows after 60 days of no activity.
 
-Next batch: claims 11-20, an hour after this push.
+Next batch: claims 11-20 (taken at once, below).
+
+## Batch 2 (claims 11-20), read 2026-12-27 at claims-census-2
+
+| # | Claim | Test or run | State |
+|---|---|---|---|
+| 11 | A missing file is `null` only when the repository answered; any other failure throws and a blip is retried once | hub.spec.ts: "githubSource: 404 on a file is null; every other failure throws, and a blip is retried once" | test |
+| 12 | `GITHUB_TOKEN`, when set, only lifts the rate limit | card-rules.spec.ts: "githubSource: sends the headers GitHub needs, and no Authorization without a token"; wire.spec.ts: "the token reaches GitHub". "Only" is a policy about what the code does with it, read, not asserted | test + policy |
+| 13 | One Ant is read at one commit: the ref is resolved to a SHA and the files read at that SHA | hub.spec.ts: "githubSource resolves a ref to a SHA, then reads files at that SHA from raw.githubusercontent.com"; "`ref` is what gets resolved (default: HEAD), and the files are read at the SHA it resolved to" | test |
+| 14 | The build collects and names every failing Ant, never falls back, never renders a partial page | hub.spec.ts: "one bad Ant fails the whole build and every failing Ant is listed; no partial page"; card-rules.spec.ts: "loader: several failing Ants are each listed on their own line" | test |
+| 15 | A `name` that disagrees with the registry fails | hub.spec.ts line 145: `fails(withCard(READY_CARD.replace('name = "DemoAnt"', 'name = "OtherAnt"')), /registry calls this Ant/)`, in "the build FAILS, with the Ant named, on every missing, invalid or unreachable source" | test |
+| 16 | Fields `install_url` and `docs` must be https | card-rules.spec.ts: "https fields must START with https://, and surrounding spaces are trimmed" | test |
+| 17 | `example_path` must be under examples/ or tests/ at the root, or a workspace member's, with no `..` escape | card-rules.spec.ts: "example_path: a workspace member's examples/ and tests/ are accepted", "... anything else under or beside crates/ is refused", "... a `..` cannot escape the allowed folders" | test |
+| 18 | `example_lines` is first and last line, 1-based and inclusive, with bounds checked | card-rules.spec.ts: "example_lines: shape, type, bounds and order are each checked"; hub.spec.ts: "example_lines shows only that range, and says it is an excerpt" | test |
+| 19 | The page prints `From <source> @ <sha>` for a whole file and `Excerpt from ...` for a range | site.spec.ts line 46 (`From fixture-org/second-ant/examples/tiny.rs @ bbbbbbb`) and line 41 (`Excerpt from fixture-org/ready-ant/examples/hello.rs @ aaaaaaa`) | test |
+| 20 | The card's install and project-page links go to `install_url` and `docs` | site.spec.ts: "a card links to its own install_url and docs, and the two are not swapped" | test |
+
+Population: 24 claims. Mapped after batch 2: 20 (19 by test title, 1 hand). Not yet mapped: 4 (21 `ref` pins a tag when the default branch is ahead of crates.io; 22 a root `examples/` folder in a workspace with no root package is compiled by nothing; 23 `ci.yml` builds from fixtures with no network and one negative control per rule; 24 GitHub pauses scheduled workflows after 60 days of no activity). Mapped by reading titles, not a fresh run of each.
