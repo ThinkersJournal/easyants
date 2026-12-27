@@ -37,6 +37,16 @@ Without `example_lines` the whole file is shown, so a longer file needs a range.
 `sentence`, `status`, `status_label` (for example `"Early release, not ready"`) and optionally `docs`, and none of the
 `install_*` or `example_*` fields. Unknown fields are refused.
 
+A `not-ready` card, in full:
+
+```toml
+name = "WidgetAnt"
+sentence = "One line, at most 160 characters."
+status = "not-ready"
+status_label = "Early release, not ready"
+docs = "https://github.com/ThinkersJournal/widgetant"   # optional
+```
+
 **2. In this repository**, add one entry to `src/data/registry.toml`:
 
 ```toml
