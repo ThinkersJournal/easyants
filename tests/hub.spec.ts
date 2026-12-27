@@ -351,3 +351,11 @@ test('the README says what the hub does not check, and what a group is, in the w
   const para = readme.slice(readme.indexOf('A group is only the heading an Ant is listed under'), readme.indexOf('In the same pull request, add one line'));
   for (const t of titles) expect(para, `group title ${t}`).toContain(t);
 });
+
+test('the README says who decides a listing and who rules on a disputed card, in the PM-relayed wording', () => {
+  const readme = readFileSync(join(process.cwd(), 'README.md'), 'utf8').replace(/\s+/g, ' ');
+  expect(readme).toContain('The hub lists the Ant suite; anyone may ask for a listing by opening an issue, and CireSnave decides each one.');
+  expect(readme).toContain("A card is the project's own claim and the hub CI checks it; a dispute goes to an issue on the hub repo and the PM decides, naming CireSnave only for a case that needs a ruling.");
+  // no repo link is invented while the hub repo's name is unsettled
+  expect(readme).not.toMatch(/issue on \[?the hub repo\]?\(/);
+});

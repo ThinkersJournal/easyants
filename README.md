@@ -66,6 +66,8 @@ The hub does not read your CI. On each build it asks GitHub for `easyants-card.t
 
 A group is only the heading an Ant is listed under. The page lists Ants by group, then in the order they appear in the file, and a coming card prints its group's title after its status. The groups are the `[[group]]` tables at the top of `src/data/registry.toml` (Foundations, Web and APIs, Running and shipping), written there as a first proposal that may be renamed or regrouped; an entry's `group` must be one of their ids.
 
+The hub lists the Ant suite; anyone may ask for a listing by opening an issue, and CireSnave decides each one. A card is the project's own claim and the hub CI checks it; a dispute goes to an issue on the hub repo and the PM decides, naming CireSnave only for a case that needs a ruling.
+
 In the same pull request, add one line naming the Ant (for example `Added WidgetAnt to the hub.`) under `## Unreleased` in `CHANGELOG.md` (add that heading above the
 newest version if it is not there). If the Ant has a draft in `docs/card-drafts/` (a file named `<slug>.toml`), delete the draft and update its row
 in the table under item 5 of [ROADMAP.md](ROADMAP.md) (only if you can find a draft with your Ant's name; most new Ants have none).
