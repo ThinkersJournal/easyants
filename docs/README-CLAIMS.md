@@ -54,3 +54,21 @@ the code they run, not by a fresh run of each. "Hand" says what was read and why
 Counts: 28 README rows = 17 test + 1 test-and-policy (12) + 1 hand-and-test (19) + 8 hand + 1 executed once (21); 10 site-copy rows, all test.
 Row 21 (the README's preview steps) was executed once by script, see the row.
 Mapped by reading, not by running: no test was run to write this file, and a test title that names a behaviour is not proof the assertion is tight (the mutation record for the loader code is in the PR text).
+
+## Claims about SurfaceAnt and OntologicAnt (read-only check, 2026-12-27T02:5xZ)
+
+Read with `git show origin/main:<path>` in each Ant's own checkout after `git fetch`: SurfaceAnt origin/main `b361377`, OntologicAnt origin/main `62ae090`; crates.io API for versions. Neither Ant's files were edited.
+
+**Where the claims are.** No page, component or layout under `src/` names either Ant, and neither is in `src/data/registry.toml` (grep for both names over `src/` = 0 hits; the same grep finds `ConfigurAnt`, so the query works). The only statements the hub makes about them are in `docs/card-drafts/*.toml` (the hub does not read this folder) and `ROADMAP.md` rows. Neither Ant has an `easyants-card.toml` at its origin/main (`git show` fails: path does not exist), so nothing about them reaches a built page today.
+
+| # | Claim (draft or ROADMAP) | Evidence | State |
+|---|---|---|---|
+| A1 | SurfaceAnt `example_lines = [88, 92]` of `crates/surfaceant-client/examples/hello.rs` is a whole statement group | origin/main b361377 lines 88-92 = `let why = run(cfg, ...{`, the closure body, `})`, `.await;`, `println!("client stopped...")`; file has 93 lines. It uses `cfg` and `run` from earlier lines, so it is an excerpt, as the card format says | test-free, read |
+| A2 | SurfaceAnt `install_url` crate `surfaceant-client` is published | crates.io API: 0.3.2 | read |
+| A3 | SurfaceAnt `install_snippet` brings in what the example needs (`tokio` macros and rt-multi-thread; dev: `tokio-tungstenite`, `futures-util`) | Cargo.toml at b361377 names tokio, tokio-tungstenite, futures-util; whether the 5 lines compile from the snippet alone is checked only by `tools/check-excerpts.mjs`, which ran green 2026-12-25 15:42Z, not re-run here | read + earlier run |
+| A4 | SurfaceAnt sentence: "one outbound WebSocket to a relay", "without opening a port" | the crate description in Cargo.toml says "one outbound WebSocket to a SurfaceAnt relay" and "without opening a port" | read |
+| O1 | OntologicAnt `example_lines = [14, 23]` of `crates/ontologicant-kinds/examples/quickstart.rs` | origin/main 62ae090 lines 14-23 = `RelationType::new("is-a")` through the `for reason in &verdict.reasons` loop (10 lines); uses `g`, `tabby`, `cat`, `animal` from lines above, so an excerpt | read |
+| O2 | OntologicAnt `install_url` crate `ontologicant-kinds`, snippet adds `ontologicant-graph` | crates.io API: both 0.1.1; the excerpt uses `Taxonomy` and `g.add_relation`, which this check did not trace to a crate | partly read; crate of each symbol UNTESTED |
+| O3 | OntologicAnt sentence: "graphs, taxonomy and parts, identity, constraints and alignment, with a reason on every result" | Cargo.toml of `ontologicant-kinds` says taxonomy closure and mereology; "identity, constraints and alignment" and "a reason on every result" not checked beyond the `verdict.reasons` loop in the excerpt | UNTESTED beyond kinds |
+
+No claim contradicted either Ant's origin/main. Findings go to pm-ants, not into their READMEs.
