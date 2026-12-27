@@ -3,6 +3,10 @@
 Versions follow the portfolio rule: every pushed change bumps the version; pre-1.0 the second number is the
 breaking-change number.
 
+## 0.1.20 - 2026-12-27 (allocated by pm-assist; site card rules and tests, not breaking)
+
+Site: card fragment dependencies, card rules tests and excerpt checks.
+
 ## 0.1.19 - 2026-12-25 (allocated by pm-assist; docs and tests, not breaking)
 
 Docs: ROADMAP row 5 and card drafts for public Ants not yet in the registry; how to add an Ant and preview a card locally.

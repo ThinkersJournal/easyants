@@ -54,7 +54,7 @@ name = "RedactAnt"
 group = "foundations"
 card = "pending"
 sentence = "Redaction types and safe formatting, so secrets do not leak into logs."
-status_label = "Name reserved, not released"
+status_label = "Not released yet, nothing to install"
 
 [[ant]]
 slug = "auditant"
@@ -62,7 +62,7 @@ name = "AuditAnt"
 group = "foundations"
 card = "pending"
 sentence = "Structured events and a tamper-evident audit trail."
-status_label = "Name reserved, not released"
+status_label = "Not released yet, nothing to install"
 
 [[ant]]
 slug = "webhostant"
@@ -84,7 +84,7 @@ name = "APIAnt"
 group = "web"
 card = "pending"
 sentence = "API scaffolding on top of HTTPAnt."
-status_label = "Name reserved, not released"
+status_label = "Not released yet, nothing to install"
 
 [[ant]]
 slug = "communicant"
@@ -92,7 +92,7 @@ name = "CommunicAnt"
 group = "running"
 card = "pending"
 sentence = "Communication channels, chosen by capability."
-status_label = "Name reserved, not released"
+status_label = "Not released yet, nothing to install"
 
 [[ant]]
 slug = "notificant"
@@ -100,7 +100,7 @@ name = "NotificAnt"
 group = "running"
 card = "pending"
 sentence = "Notification policy on top of CommunicAnt."
-status_label = "Name reserved, not released"
+status_label = "Not released yet, nothing to install"
 
 [[ant]]
 slug = "sentinelant"
@@ -108,7 +108,7 @@ name = "SentinelAnt"
 group = "running"
 card = "pending"
 sentence = "Detection over events, such as repeated failed sign-ins."
-status_label = "Name reserved, not released"
+status_label = "Not released yet, nothing to install"
 
 [[ant]]
 slug = "schedulant"
@@ -116,7 +116,7 @@ name = "SchedulAnt"
 group = "running"
 card = "pending"
 sentence = "A generic scheduling library."
-status_label = "Name reserved, not released"
+status_label = "Not released yet, nothing to install"
 
 [[ant]]
 slug = "line-of-worker-ants"
@@ -124,7 +124,7 @@ name = "LineOfWorkerAnts"
 group = "running"
 card = "pending"
 sentence = "Durable lines and workers."
-status_label = "Name reserved, not released"
+status_label = "Not released yet, nothing to install"
 
 [[ant]]
 slug = "supervisorant"
@@ -132,7 +132,7 @@ name = "SupervisorAnt"
 group = "running"
 card = "pending"
 sentence = "Process supervision."
-status_label = "Name reserved, not released"
+status_label = "Not released yet, nothing to install"
 
 [[ant]]
 slug = "antspawn"

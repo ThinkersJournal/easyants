@@ -65,3 +65,4 @@ pre:focus-visible{outline-offset:2px}
 .snippet code{font-family:var(--mono);font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
 
 footer.site{border-top:1px solid var(--line);margin-top:40px;padding:28px 0;color:var(--muted);font-size:14px}
+.note{color:var(--muted);font-size:14px;margin:0 0 12px}

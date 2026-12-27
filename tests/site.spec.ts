@@ -56,7 +56,7 @@ test('every opened card has an example of at most ten lines, an install link and
     const lines = (await card.locator('pre code').innerText()).replace(/\n+$/, '').split('\n').length;
     expect(lines).toBeGreaterThan(0);
     expect(lines).toBeLessThanOrEqual(10);
-    await expect(card.getByRole('link', { name: /^Install / })).toHaveAttribute('href', /^https:\/\//);
+    await expect(card.getByRole('link', { name: / install page$/ })).toHaveAttribute('href', /^https:\/\//);
     await expect(card.getByRole('link', { name: / project page$/ })).toHaveAttribute('href', /^https:\/\//);
   }
 });
@@ -72,8 +72,8 @@ test('the coming row has a status label and no example, and the status comes fro
   for (const name of READY) await expect(items.filter({ hasText: name })).toHaveCount(0);
   // from the Ant's own card file (not-ready), from the registry (pending), and in group order
   await expect(items.filter({ hasText: 'EarlyAnt' }).locator('.status')).toHaveText('Early release, not ready');
-  await expect(items.filter({ hasText: 'PendingAnt' }).locator('.status')).toHaveText('Card not published yet');
-  await expect(items.filter({ hasText: 'GhostAnt' }).locator('.status')).toHaveText('Name reserved, not released');
+  await expect(items.filter({ hasText: 'PendingAnt' }).locator('.status')).toHaveText('Repository exists, no card yet');
+  await expect(items.filter({ hasText: 'GhostAnt' }).locator('.status')).toHaveText('Not released yet, nothing to install');
   await expect(items.filter({ hasText: 'EarlyAnt' }).locator('.group')).toHaveText('Alpha group');
 });
 
@@ -96,6 +96,48 @@ test('a card links to its own install_url and docs, and the two are not swapped'
   await page.goto('/');
   const card = page.locator('details#ready-ant');
   await card.locator('summary').click();
-  await expect(card.getByRole('link', { name: 'Install ReadyAnt' })).toHaveAttribute('href', 'https://crates.io/crates/ready-ant');
+  await expect(card.getByRole('link', { name: 'ReadyAnt install page' })).toHaveAttribute('href', 'https://crates.io/crates/ready-ant');
   await expect(card.getByRole('link', { name: 'ReadyAnt project page' })).toHaveAttribute('href', 'https://example.com/ready-ant');
+});
+
+// ---- cold-read fixes (pm-ants ruling 2026-12-24; the read was of the FIXTURE build, not of real cards) ---------------
+test('footer: the GitHub link ends the footer, with no stray full stop after it', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.locator('footer.site');
+  await expect(footer.getByRole('link', { name: 'Source on GitHub' })).toHaveAttribute('href', 'https://github.com/ThinkersJournal/easyants');
+  const text = (await footer.innerText()).trim();
+  expect(text).toMatch(/Source on GitHub$/);
+  expect(text).toContain('Licensed MIT OR Apache-2.0.'); // control: the sentence's own full stop is still there
+});
+
+test('a card says which is the command and which is the link; both show with an install_snippet, only the link without', async ({ page }) => {
+  await page.goto('/');
+  const withSnippet = page.locator('details#ready-ant');
+  await withSnippet.locator('summary').click();
+  await expect(withSnippet.locator('.snippet')).toHaveText('Command: cargo add ready-ant');
+  await expect(withSnippet.getByRole('link', { name: 'ReadyAnt install page' })).toBeVisible();
+  const without = page.locator('details#second-ant');
+  await without.locator('summary').click();
+  await expect(without.locator('.snippet')).toHaveCount(0);
+  await expect(without.getByRole('link', { name: 'SecondAnt install page' })).toBeVisible();
+});
+
+test('a coming card says what a visitor can do or wait for, not how the hub stores it', async ({ page }) => {
+  await page.goto('/');
+  const coming = page.getByTestId('coming');
+  await expect(coming.locator('.status').filter({ hasText: /card file|reserved/i })).toHaveCount(0);
+  await expect(coming.locator('.status').filter({ hasText: 'Not released yet, nothing to install' })).toHaveCount(1);
+  await expect(coming.locator('.status').filter({ hasText: 'Repository exists, no card yet' })).toHaveCount(1);
+});
+
+// ---- pm-ants 2026-12-24: the glue between a coming card's status and group, and what the labels are ----------------
+test('a coming card: status and group are separated in the text itself, and the page says the labels are not links', async ({ page }) => {
+  await page.goto('/');
+  const pending = page.getByTestId('coming').locator('li', { hasText: 'PendingAnt' });
+  // textContent is what copy-paste, search and some screen readers see; innerText only reflects the CSS block.
+  expect(await pending.evaluate((el) => el.textContent)).toContain('Repository exists, no card yet Beta group');
+  // control: the name and the sentence were never glued (the sentence is a block element)
+  expect(await pending.evaluate((el) => el.textContent)).toContain('PendingAnt');
+  await expect(page.locator('#coming + p')).toHaveText('Not ready to use yet. The labels say where each one stands; they are not links or filters.');
+  await expect(page.getByTestId('coming').locator('a, button')).toHaveCount(0); // true: nothing in the row is interactive
 });

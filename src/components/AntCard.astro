@@ -14,9 +14,9 @@ const caption = `${example.excerpt ? 'Excerpt from ' : 'From '}${example.source}
     <div class="card-body">
       <pre tabindex="0" aria-label={`${card.name} example`}><code class={`language-${example.lang}`}>{example.code}</code></pre>
       <p class="src">{caption}</p>
-      {card.installSnippet && <p class="snippet"><code>{card.installSnippet}</code></p>}
+      {card.installSnippet && <p class="snippet">Command: <code>{card.installSnippet}</code></p>}
       <p class="links">
-        <a href={card.installUrl}>Install {card.name}</a>
+        <a href={card.installUrl}>{card.name} install page</a>
         <a href={card.docs}>{card.name} project page</a>
       </p>
     </div>

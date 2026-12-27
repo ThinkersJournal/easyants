@@ -44,3 +44,14 @@ The four ready drafts, checked against their published crates, read 2026-12-24T1
 `sortant` 0.2.14, `ml-convertant` 0.1.31, `mcpant` 0.2.0, `surfaceant-client` 0.3.2. Each draft's excerpt is identical in the
 published crate and at the repository's `main`. The `mcpant` and `surfaceant-client` examples did not build with the drafts'
 one-crate `cargo add`, so both snippets now add the other crates the shown lines need. Check again when a card is committed.
+
+6. TypeScript stays on 6 (pm-ants ruling 2026-12-24; read the same day). The newest 6.x is 6.0.3 (`npm view typescript versions`, control
+   5.9.3 listed); 7.1.2 is latest. `@astrojs/check` 0.9.12 (latest) has peer `typescript ^5.0.0 || ^6.0.0`, and with `typescript@7.1.2`
+   installed (`--legacy-peer-deps`, not saved) `astro check` stops with "astro check does not currently support TypeScript 7.0". Not
+   swapping to the experimental `@astrojs/ts-content-mapper`. Re-read when `@astrojs/check` ships a peer range that includes 7.
+
+7. Landing-page cold read (pm-ants 2026-12-24). Read 2026-12-24 by one fresh Sonnet reader, one guess per line over the 32 visible lines of a FIXTURE
+   build (`dist/` at `60ffcb3`, test cards), so only the site's own copy counted: four guesses. Fixed on `feat/fragment-deps`: the stray full stop
+   after "Source on GitHub"; the card now says "Command: ..." for the snippet and "<Ant> install page" for the link; the "Name reserved, not released"
+   label (9 registry entries) is now "Not released yet, nothing to install" (and the fixture's "Card not published yet" is "Repository exists, no card
+   yet"). Still to do: one more cold read on a build with a real published card, once one exists; a narrow Haiku check of the new wording (narrow: one model, one page).
