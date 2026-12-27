@@ -141,3 +141,10 @@ test('a coming card: status and group are separated in the text itself, and the 
   await expect(page.locator('#coming + p')).toHaveText('Not ready to use yet. The labels say where each one stands; they are not links or filters.');
   await expect(page.getByTestId('coming').locator('a, button')).toHaveCount(0); // true: nothing in the row is interactive
 });
+
+test('the available section says what the line under each example means', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#available + p')).toHaveText("Each example is a file from that Ant's own repository, shown as it was at the commit named under it.");
+  // control: that line is the one each card prints
+  await expect(page.locator('.src').first()).toContainText(' @ ');
+});
