@@ -24,7 +24,7 @@ root, and the example it names (any small program or test your CI already builds
 ```toml
 name = "WidgetAnt"                 # the project's own spelling; must equal the registry's `name` (any non-empty text; no suffix is required)
 sentence = "One line, at most 160 characters, saying what it does."
-status = "ready"                   # ready: a developer can use the published crate today. Otherwise not-ready.
+status = "ready"                   # ready: a developer can use the published crate today. Otherwise not-ready (this includes a crate not published yet).
 install_url = "https://crates.io/crates/widgetant"
 install_snippet = "cargo add widgetant"   # optional, one line
 docs = "https://github.com/ThinkersJournal/widgetant"   # the Ant's own page

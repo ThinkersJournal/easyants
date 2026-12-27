@@ -3,7 +3,7 @@ import { parseCardFile, pickExample, langOf, cratesNamed, checkPublished, CARD_F
 import { parseRegistry } from '../src/lib/registry';
 import { githubSource, dirSource } from '../src/lib/sources';
 import { loadCards } from '../src/lib/load';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Each rule parseCardFile states, driven directly, one assertion per rule. Every case is paired with
@@ -289,4 +289,16 @@ test('githubSource: a wrong answer is quoted only up to 40 characters', async ()
   const body = 'a'.repeat(40) + 'TAIL';
   const src = githubSource({ fetchImpl: async () => ({ status: 200, ok: true, text: async () => body }) });
   await expect(src.resolve('o/r', 'HEAD')).rejects.toThrow(`GitHub answered ${JSON.stringify('a'.repeat(40))}, not a commit SHA`);
+});
+
+// ---- docs agree: a not-ready card may be a crate that is not published yet (pm-ants ruling 2026-12-27) ---------------
+test('the format file and the README both say a not-ready card covers a crate that is not published yet', () => {
+  const format = readFileSync(join(process.cwd(), 'docs', 'CARD-FORMAT.md'), 'utf8').replace(/\s+/g, ' ');
+  const readme = readFileSync(join(process.cwd(), 'README.md'), 'utf8').replace(/\s+/g, ' ');
+  expect(format).toContain('published or not');
+  expect(readme).toContain('not published yet');
+  // control: the old wording that limited not-ready to published crates is gone from the format file
+  expect(format).not.toContain('(a published crate that is not ready for developer use)');
+  // and the loader agrees with the words: a not-ready card never asks crates.io anything
+  expect(() => parseCardFile('name = "X"\nsentence = "s"\nstatus = "not-ready"\nstatus_label = "Not released yet"\n', 'w')).not.toThrow();
 });
