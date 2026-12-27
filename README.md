@@ -15,7 +15,7 @@ source fails the build. Plan: [ROADMAP.md](ROADMAP.md).
 
 ## Adding an Ant
 
-Run `npm ci` once first (Node 22.23.4 or newer, from `.nvmrc`). Two changes, in this order: publish the crate, then merge the card. The full rules are in [docs/CARD-FORMAT.md](docs/CARD-FORMAT.md). The second is a pull
+Run `npm ci` once first (Node 22.23.4 or newer, from `.nvmrc`). Two changes, in this order, and your crate must already be published on crates.io before the first. The full rules are in [docs/CARD-FORMAT.md](docs/CARD-FORMAT.md). The second is a pull
 request to this repository (from a fork or a branch, against `main`), reviewed and merged by its maintainers; leave the version number to them.
 
 **1. In the Ant's repository** (public), with the crate you name already published on crates.io (a `ready` card is refused otherwise), merge to the default branch a file named exactly `easyants-card.toml` at the
