@@ -161,3 +161,10 @@ name = "SageAnt"
 group = "foundations"
 repo = "ThinkersJournal/sageant"
 card = "required"
+
+[[ant]]
+slug = "ml-convertant"
+name = "ML-ConvertAnt"
+group = "foundations"
+repo = "ThinkersJournal/ml-convertant"
+card = "required"
