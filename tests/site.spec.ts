@@ -139,7 +139,11 @@ test('a coming card: status and group are separated in the text itself, and the 
   // control: the name and the sentence were never glued (the sentence is a block element)
   expect(await pending.evaluate((el) => el.textContent)).toContain('PendingAnt');
   await expect(page.locator('#coming + p')).toHaveText('Not ready to use yet. The labels say where each one stands; they are not links or filters.');
-  await expect(page.getByTestId('coming').locator('a, button')).toHaveCount(0); // true: nothing in the row is interactive
+  // the only link in the row is a card's own project page, when its card names one (EarlyAnt does); the labels are never links
+  await expect(page.getByTestId('coming').locator('button')).toHaveCount(0);
+  await expect(page.getByTestId('coming').locator('a')).toHaveText(['EarlyAnt project page']);
+  await expect(page.getByTestId('coming').locator('a')).toHaveAttribute('href', 'https://github.com/fixture-org/early-ant');
+  await expect(page.getByTestId('coming').locator('.status a, .group a')).toHaveCount(0);
 });
 
 test('the available section says what the line under each example means', async ({ page }) => {

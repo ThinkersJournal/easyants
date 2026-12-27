@@ -14,3 +14,10 @@ Built 2026-12-27 from feat/claims-census (cd69f9b + one docs commit) with `GITHU
 Reader's one-sentence summary: "a catalog of small, separate Rust crates for common jobs, some released, many planned" — matches the intent. Its next step: pick an Ant, `cargo add`, open the GitHub page for real docs.
 
 Stop rule: not met (verified count is 4, not 0). Round 2 follows the hub-copy edits; until then: round 1 of N, not converged.
+
+## Hub-copy edits after round 1 (feat/claims-census)
+
+1. Caption: one line under "Available now" says each example is a file from the Ant's own repository as it was at the commit named under it (site.spec.ts, new test).
+2. AntSpawn "no link": the coming row dropped the card's `docs` link (`docs` was loaded and never rendered). A coming card now shows "<name> project page" when its card names one; the status and group labels stay plain text (site.spec.ts coming-row test rewritten: no buttons, one project-page link on the EarlyAnt fixture, none inside .status or .group). Full suite 80 passed.
+3. "Name reserved, not released" (WebHostAnt) vs "Not released yet, nothing to install": the wording is each Ant's own `status_label`, read from its card (WebHostAnt `easyants-card.toml` at origin/main), not hub copy: reclassified Ant-owned (WebHostAnt, with AntSpawn's long label). Not edited here.
+4. Groups printed after coming cards only: not changed in round 1 (a ready card has no group line today); decide in round 2 by whether the reader still trips on it.
