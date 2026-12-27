@@ -346,6 +346,8 @@ test('the README says what the hub does not check, and what a group is, in the w
   const reg = readFileSync(join(process.cwd(), 'src', 'data', 'registry.toml'), 'utf8');
   const titles = [...reg.matchAll(/^title = "([^"]+)"/gm)].map((m) => m[1]);
   expect(titles.length).toBeGreaterThan(0);
-  for (const t of titles) expect(readme, `group title ${t}`).toContain(t);
   expect(readme).toContain('A group is only the heading an Ant is listed under');
+  // the titles must be in THAT paragraph: the same words appear elsewhere in the README, so a whole-file check cannot fail
+  const para = readme.slice(readme.indexOf('A group is only the heading an Ant is listed under'), readme.indexOf('In the same pull request, add one line'));
+  for (const t of titles) expect(para, `group title ${t}`).toContain(t);
 });
