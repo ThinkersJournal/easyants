@@ -15,3 +15,13 @@ Reader: one fresh Sonnet (`model: sonnet`), given only README.md and docs/CARD-F
 Reader's step list (9 steps) matches the intended path; its predicted first stuck point (step 7, finding the `required` array) is the one entry above the reader itself misread: the file is named, the line is not.
 
 Stop rule: verified fixable gaps 6 (+1 ordering). Round 1, not converged. Next: the README edits for (1)-(6) with one source for each statement, then round 2 by a fresh reader; the edits are re-read in round 2.
+
+## Round 2 (readme2, claims-census-2 dc898257, fresh Sonnet, same prompt, same role)
+
+Re-read of round 1's five edits (name spelling, who checks CI, group choice, `ref` placement, draft file name): the reader no longer asks about name spelling, `ref` placement or the draft file; still asks about "no CI" and group meanings (below). The unpublished-crate `pending` vs `not-ready` entry (round 1 #5) was not edited (no source for a single rule: WebHostAnt and AntSpawn run `not-ready` while unpublished) and was not raised again.
+
+19 entries, by kind, each checked against the text the reader had: 9 already answered in the text (clone/fork l.20, two changes l.19-21, example file l.22-23, name, `not-ready` string, pending, draft skip l.56-58, playwright "once, for npm test", install_snippet is a string); 1 repeat of the ordering (publish first, clause in l.22); 1 partly answered (build before the card merges, l.60-63); **4 true silences ours to fix**: a separate not-ready example block (l.36-39), `repo` is required for a `required` entry (l.48), the preview address (l.85), "push a tag first" before `ref` (l.160); **4 not fixable from a source**: the no-CI case (a policy for each Ant, not the hub's), what each group means (only proposed titles exist), the preview folder is hand-made (a tooling choice), a concrete `required-features` example.
+
+Edits made after round 2: `repo` required (hub.spec.ts "required with a repo"), the address (`http://localhost:4321`, executed 2026-12-25, README-CLAIMS row 21), tag first. Not made: the not-ready block (README l.36 already names the rule; a block is layout), and the four not-fixable entries.
+
+Stop rule: verified fixable 6 -> 4 (not equal, not 0). **Stopped at round 2, not converged; the three edits after round 2 not re-read.**
