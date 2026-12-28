@@ -45,7 +45,7 @@ test('every external link on the real page answers (control: a made-up path on a
   expect(bad, `${hrefs.length} links checked`).toEqual([]);
 });
 
-test('every opened card on the real page has at most ten example lines and install + project links', async ({ page }) => {
+test('every opened card on the real page has at most ten example lines and an install page link and a project page link', async ({ page }) => {
   await page.goto('/');
   const cards = page.locator('details.card');
   for (let i = 0; i < (await cards.count()); i++) {
@@ -53,7 +53,7 @@ test('every opened card on the real page has at most ten example lines and insta
     await card.locator('summary').click();
     const n = (await card.locator('pre code').innerText()).replace(/\n+$/, '').split('\n').length;
     expect(n).toBeLessThanOrEqual(10);
-    await expect(card.getByRole('link', { name: /^Install / })).toHaveAttribute('href', /^https:\/\//);
+    await expect(card.getByRole('link', { name: / install page$/ })).toHaveAttribute('href', /^https:\/\//);
     await expect(card.getByRole('link', { name: / project page$/ })).toHaveAttribute('href', /^https:\/\//);
   }
 });
