@@ -175,3 +175,10 @@ name = "SurfaceAnt"
 group = "web"
 repo = "ThinkersJournal/surfaceant"
 card = "required"
+
+[[ant]]
+slug = "mcpant"
+name = "MCPAnt"
+group = "web"
+repo = "ThinkersJournal/mcpant"
+card = "required"
