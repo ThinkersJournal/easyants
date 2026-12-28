@@ -5,6 +5,8 @@ breaking-change number.
 
 ## Unreleased
 
+Added AuditAnt as a required card.
+
 Tests: `addCommands` in `tools/check-excerpts.mjs` has a unit test (mutation record in `docs/MUTATION-TICKET.md`); the tool runs only when invoked directly.
 
 ## 0.1.22 - 2026-12-28 (allocated by pm-assist; live build fix, docs and tests, not breaking)
