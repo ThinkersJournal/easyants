@@ -5,7 +5,7 @@ breaking-change number.
 
 ## Unreleased
 
-Added AuditAnt as a required card.
+Added AuditAnt and SurfaceAnt as required cards.
 
 Tests: `addCommands` in `tools/check-excerpts.mjs` has a unit test (mutation record in `docs/MUTATION-TICKET.md`); the tool runs only when invoked directly.
 

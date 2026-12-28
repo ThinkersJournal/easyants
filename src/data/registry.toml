@@ -168,3 +168,10 @@ name = "ML-ConvertAnt"
 group = "foundations"
 repo = "ThinkersJournal/ml-convertant"
 card = "required"
+
+[[ant]]
+slug = "surfaceant"
+name = "SurfaceAnt"
+group = "web"
+repo = "ThinkersJournal/surfaceant"
+card = "required"
