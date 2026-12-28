@@ -3,6 +3,14 @@
 Versions follow the portfolio rule: every pushed change bumps the version; pre-1.0 the second number is the
 breaking-change number.
 
+## Unreleased
+
+Added ML-ConvertAnt as a required card. Docs: README and card-format claims (who decides a listing, what the hub does not check, what a group is, a not-ready card may name an unpublished crate), refreshed card drafts, a reader trial and a mutation-testing record.
+
+## 0.1.21 - 2026-12-28 (allocated by pm-assist; tests and docs, not breaking)
+
+Docs: README setup and preview steps now say to run `npm ci` first, to add the `repos/_index/<crate>` file for a ready card (named after the crate), and to run `npx playwright install chromium` before `npm test`; a README claims map is in `docs/README-CLAIMS.md`.
+
 ## 0.1.20 - 2026-12-27 (allocated by pm-assist; site card rules and tests, not breaking)
 
 Site: card fragment dependencies, card rules tests and excerpt checks.
