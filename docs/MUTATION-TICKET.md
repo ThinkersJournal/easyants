@@ -49,3 +49,7 @@ ants.ts: read in full (two imports and one `export const { cards, warnings } = a
 `tools/check-excerpts.mjs` and `tools/break-wire.mjs` are not mutated: they are outside the `mutate` glob, and their only oracle is `cargo` (minutes per case, and `--self-test` needs it), so a number would be invented.
 
 Proposal for pm-ants to accept or refuse: (a) run the existing config once with `reports/mutation.json` kept and read N per file from it (zero new code); (b) leave `tools/check-excerpts.mjs` out of Stryker: its only oracle is `cargo`, so a mutant would cost minutes and mostly Timeout; instead give it a small unit test of `addCommands` (the pure function it exports) and mutate that file once that test exists. Not started; owner decision.
+
+## `addCommands` (2026-12-28, pm-ants yes)
+
+Stryker 10.3.0 on `tools/check-excerpts.mjs:21-27` only (the pure function), command `npx playwright test --config playwright.unit.config.ts excerpts`: 17 mutants, 17 killed, 0 survived. The rest of the file is not mutated (its oracle is `cargo`). The script part now runs only when the file is run directly, so the test can import it without starting `cargo`.
