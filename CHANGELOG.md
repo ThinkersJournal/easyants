@@ -3,6 +3,10 @@
 Versions follow the portfolio rule: every pushed change bumps the version; pre-1.0 the second number is the
 breaking-change number.
 
+## 0.1.22 - 2026-12-28 (allocated by pm-assist; live build fix, docs and tests, not breaking)
+
+Added ML-ConvertAnt as a required card. Docs: README and card-format claims (who decides a listing, what the hub does not check, what a group is, a not-ready card may name an unpublished crate), refreshed card drafts, a reader trial and a mutation-testing record. RedactAnt and AuditAnt are no longer labelled "nothing to install" (both are published), with card drafts for them; the live build's link test now matches the "install page" link, and a new live test checks that label against crates.io.
+
 ## 0.1.21 - 2026-12-28 (allocated by pm-assist; tests and docs, not breaking)
 
 Docs: README setup and preview steps now say to run `npm ci` first, to add the `repos/_index/<crate>` file for a ready card (named after the crate), and to run `npx playwright install chromium` before `npm test`; a README claims map is in `docs/README-CLAIMS.md`.

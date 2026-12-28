@@ -1,0 +1,10 @@
+# Drafted by easyants 2026-12-28 for the RedactAnt lane (its words, its call). Published redactant 0.1.25.
+# Not ready ONLY for the card: a ready card needs an example file of at most 10 shown lines that CI compiles, and the
+# repository has none. Once examples/quickstart.rs exists (the README's "whole idea" lines), switch to:
+#   status = "ready", install_url = "https://crates.io/crates/redactant", install_snippet = "cargo add redactant",
+#   example_path = "examples/quickstart.rs" (and drop status_label).
+name = "RedactAnt"
+sentence = "A Secret type that prints as redacted, is read only through expose(), and is wiped when dropped."
+status = "not-ready"
+status_label = "On crates.io, no card example yet"
+docs = "https://github.com/ThinkersJournal/redactant"

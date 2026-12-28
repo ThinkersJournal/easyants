@@ -60,3 +60,14 @@ test('mobile width has no horizontal overflow, cards open or closed', async ({ p
   for (let i = 0; i < (await cards.count()); i++) await cards.nth(i).locator('summary').click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test('the coming-card project link and the caption note have names a screen reader can tell apart', async ({ page }) => {
+  await page.goto('/');
+  const link = page.getByTestId('coming').getByRole('link', { name: 'EarlyAnt project page' });
+  await expect(link).toHaveCount(1);
+  // control: the ready cards' links are named per card too, so two cards never share a link name
+  const names = await page.locator('a').allInnerTexts();
+  const project = names.filter((n) => n.endsWith('project page'));
+  expect(new Set(project).size).toBe(project.length);
+  await expect(page.locator('#available + p')).toBeVisible();
+});
