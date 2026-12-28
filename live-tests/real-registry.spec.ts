@@ -57,3 +57,19 @@ test('every opened card on the real page has at most ten example lines and an in
     await expect(card.getByRole('link', { name: / project page$/ })).toHaveAttribute('href', /^https:\/\//);
   }
 });
+
+test('no Ant labelled "nothing to install" has a release on crates.io (control: a published crate is seen as one)', async ({ request }) => {
+  const released = async (crate: string) => {
+    const res = await request.get(`https://crates.io/api/v1/crates/${crate}`, { failOnStatusCode: false, headers: { 'User-Agent': 'easyants-link-check (github.com/ThinkersJournal/easyants)' } });
+    if (res.status() === 404) return false;
+    expect(res.status(), crate).toBe(200);
+    // A lone 0.0.0 is a name placeholder, not a release (docs/CARD-FORMAT.md).
+    return (await res.json()).versions.some((v: { num: string; yanked: boolean }) => !v.yanked && v.num !== '0.0.0');
+  };
+  expect(await released('serde')).toBe(true);
+  const labelled = reg.ants.filter((a) => a.card === 'pending' && /nothing to install/i.test(a.statusLabel ?? ''));
+  expect(labelled.map((a) => a.slug)).toContain('communicant'); // control: the filter finds the labelled entries
+  const wrong: string[] = [];
+  for (const a of labelled) if (await released(a.slug)) wrong.push(a.slug);
+  expect(wrong).toEqual([]);
+});

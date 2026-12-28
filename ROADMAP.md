@@ -5,7 +5,7 @@
 2. Card data pulled from each Ant's own repository (CireSnave 2026-10-28): format, fetch, validation, fixtures, daily rebuild.
    DONE in the first PR (`docs/CARD-FORMAT.md`, `src/lib/`, `.github/workflows/live-build.yml`). Every Ant is `pending` until it adds `easyants-card.toml`.
 3. Ants add their card files: configurant and persistant first (PM asks them once the format merges); then flip each registry entry to `required`.
-   PARTLY DONE (2026-11-19): HTTPAnt, ConfigurAnt, PersistAnt and CapAnt carry `easyants-card.toml` and are `required` (live build passes, 17 Ants). UPDATE 2026-12-15: SecretAnt, WebHostAnt, ReleaseAnt, SemanticAnt and AntSpawn (not-ready card) are `required`; SageAnt followed on 2026-12-16. Still held: WebServant (PM ruling B: no flip until G4 has a real domain run); the rest have no public repository yet.
+   PARTLY DONE (2026-11-19): HTTPAnt, ConfigurAnt, PersistAnt and CapAnt carry `easyants-card.toml` and are `required` (live build passes, 17 Ants). UPDATE 2026-12-15: SecretAnt, WebHostAnt, ReleaseAnt, SemanticAnt and AntSpawn (not-ready card) are `required`; SageAnt followed on 2026-12-16; ML-ConvertAnt on 2026-12-28. UPDATE 2026-12-28: RedactAnt and AuditAnt are public and published (`redactant` 0.1.25, `auditant` 0.7.1) with no card yet; drafts in `docs/card-drafts/`. SortAnt, MCPAnt and SurfaceAnt still carry no card. SemanticAnt's card example needs `packs/`, which its published crates do not ship (the Ant's to fix). Still held: WebServant (PM ruling B: no flip until G4 has a real domain run); the rest have no public repository yet.
 4. Point easyants.dev at the site (Cloudflare), staged per-Ant vanity domains redirect here; add the deploy step after the live build. Not started; the PM and CireSnave run any Cloudflare step.
 
 5. List the public Ant repositories that are not in the registry (pm-ants TASK 2026-12-23). Read at each repository's
@@ -55,4 +55,4 @@ one-crate `cargo add`, so both snippets now add the other crates the shown lines
    build (`dist/` at `60ffcb3`, test cards), so only the site's own copy counted: four guesses. Fixed on `feat/fragment-deps`: the stray full stop
    after "Source on GitHub"; the card now says "Command: ..." for the snippet and "<Ant> install page" for the link; the "Name reserved, not released"
    label (9 registry entries) is now "Not released yet, nothing to install" (and the fixture's "Card not published yet" is "Repository exists, no card
-   yet"). Still to do: one more cold read on a build with a real published card, once one exists; a narrow Haiku check of the new wording (narrow: one model, one page).
+   yet"). DONE (2026-12-28): the cold read on a build with real published cards is `docs/READER-TRIAL-2.md`, the narrow Haiku check is `docs/HAIKU-CHECK.md`.

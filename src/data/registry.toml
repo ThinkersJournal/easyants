@@ -52,17 +52,19 @@ card = "required"
 slug = "redactant"
 name = "RedactAnt"
 group = "foundations"
+repo = "ThinkersJournal/redactant"
 card = "pending"
 sentence = "Redaction types and safe formatting, so secrets do not leak into logs."
-status_label = "Not released yet, nothing to install"
+status_label = "On crates.io, no card here yet"
 
 [[ant]]
 slug = "auditant"
 name = "AuditAnt"
 group = "foundations"
+repo = "ThinkersJournal/auditant"
 card = "pending"
 sentence = "Structured events and a tamper-evident audit trail."
-status_label = "Not released yet, nothing to install"
+status_label = "On crates.io, no card here yet"
 
 [[ant]]
 slug = "webhostant"

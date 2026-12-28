@@ -93,7 +93,7 @@ What the page says about each card is read from the Ant's own `easyants-card.tom
 | PersistAnt | PersistAnt@c20ed9f | examples/hello.rs [2,11] = 10 of 11 | persistant 0.30.21 | `cargo add persistant --features registry` | read; compile not re-run |
 | CapAnt | capant@9e94575 | examples/card.rs [2,11] = 10 of 11 | capant 0.1.38 | `cargo add capant` | read; compile not re-run |
 | SecretAnt | secretant@865432e | examples/quickstart.rs [3,12] = 10 of 12 | secretant 0.3.9 | `cargo add secretant` | read; compile not re-run |
-| SemanticAnt | semanticant@f314d5a | examples/quickstart.rs [2,10] = 9 of 10 | semanticant-pack 0.1.2, semanticant-value 0.1.2 | `cargo add semanticant-value semanticant-pack` | read; the example opens `packs/en/number-words`, whose shipping with the crate is UNTESTED |
+| SemanticAnt | semanticant@f314d5a | examples/quickstart.rs [2,10] = 9 of 10 | semanticant-pack 0.1.2, semanticant-value 0.1.2 | `cargo add semanticant-value semanticant-pack` | read; the example opens `packs/en/number-words`, which the published crates do NOT ship (2026-12-28: tarballs of `semanticant-pack` and `semanticant-value` 0.1.2 hold no `packs/`; control: both hold `src/lib.rs`), so the shown lines fail at `Pack::open` outside the repository; the Ant's to fix |
 | SageAnt | sageant@ff71c55 | examples/hello.rs [2,10] = 9 of 10 | sageant 0.5.9 | `cargo add sageant` | read; compile not re-run |
 | HTTPAnt | httpant@25aa47a | examples/hello.rs [2,11] = 10 of 11 | httpant 0.10.10 | `cargo add httpant` | read; compile not re-run |
 | ReleaseAnt | releaseant@493b89b | examples/hello.sh whole file = 4 of 4 | releaseant 0.1.13 | `cargo install releaseant` | read; a shell file, not compiled |

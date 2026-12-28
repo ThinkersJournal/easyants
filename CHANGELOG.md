@@ -5,7 +5,7 @@ breaking-change number.
 
 ## Unreleased
 
-Added ML-ConvertAnt as a required card. Docs: README and card-format claims (who decides a listing, what the hub does not check, what a group is, a not-ready card may name an unpublished crate), refreshed card drafts, a reader trial and a mutation-testing record.
+Added ML-ConvertAnt as a required card. Docs: README and card-format claims (who decides a listing, what the hub does not check, what a group is, a not-ready card may name an unpublished crate), refreshed card drafts, a reader trial and a mutation-testing record. RedactAnt and AuditAnt are no longer labelled "nothing to install" (both are published), with card drafts for them; the live build's link test now matches the "install page" link, and a new live test checks that label against crates.io.
 
 ## 0.1.21 - 2026-12-28 (allocated by pm-assist; tests and docs, not breaking)
 
