@@ -3,6 +3,12 @@
 Versions follow the portfolio rule: every pushed change bumps the version; pre-1.0 the second number is the
 breaking-change number.
 
+## 0.1.23 - 2026-12-29 (allocated by pm-assist; three cards and a test, not breaking)
+
+Added AuditAnt, SurfaceAnt and MCPAnt as required cards.
+
+Tests: `addCommands` in `tools/check-excerpts.mjs` has a unit test (mutation record in `docs/MUTATION-TICKET.md`); the tool runs only when invoked directly.
+
 ## 0.1.22 - 2026-12-28 (allocated by pm-assist; live build fix, docs and tests, not breaking)
 
 Added ML-ConvertAnt as a required card. Docs: README and card-format claims (who decides a listing, what the hub does not check, what a group is, a not-ready card may name an unpublished crate), refreshed card drafts, a reader trial and a mutation-testing record. RedactAnt and AuditAnt are no longer labelled "nothing to install" (both are published), with card drafts for them; the live build's link test now matches the "install page" link, and a new live test checks that label against crates.io.

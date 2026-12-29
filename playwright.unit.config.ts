@@ -5,7 +5,7 @@ import { defineConfig } from '@playwright/test';
 // Usage: npx playwright test --config playwright.unit.config.ts
 export default defineConfig({
   testDir: './tests',
-  testMatch: ['card-rules.spec.ts', 'hub.spec.ts', 'wire.spec.ts'],
+  testMatch: ['card-rules.spec.ts', 'hub.spec.ts', 'wire.spec.ts', 'excerpts.spec.ts'],
   fullyParallel: true,
   reporter: 'list',
 });

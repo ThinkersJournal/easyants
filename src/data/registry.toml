@@ -62,9 +62,7 @@ slug = "auditant"
 name = "AuditAnt"
 group = "foundations"
 repo = "ThinkersJournal/auditant"
-card = "pending"
-sentence = "Structured events and a tamper-evident audit trail."
-status_label = "On crates.io, no card here yet"
+card = "required"
 
 [[ant]]
 slug = "webhostant"
@@ -169,4 +167,18 @@ slug = "ml-convertant"
 name = "ML-ConvertAnt"
 group = "foundations"
 repo = "ThinkersJournal/ml-convertant"
+card = "required"
+
+[[ant]]
+slug = "surfaceant"
+name = "SurfaceAnt"
+group = "web"
+repo = "ThinkersJournal/surfaceant"
+card = "required"
+
+[[ant]]
+slug = "mcpant"
+name = "MCPAnt"
+group = "web"
+repo = "ThinkersJournal/mcpant"
 card = "required"
