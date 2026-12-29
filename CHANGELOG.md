@@ -3,7 +3,7 @@
 Versions follow the portfolio rule: every pushed change bumps the version; pre-1.0 the second number is the
 breaking-change number.
 
-## Unreleased
+## 0.1.23 - 2026-12-29 (allocated by pm-assist; three cards and a test, not breaking)
 
 Added AuditAnt, SurfaceAnt and MCPAnt as required cards.
 
